@@ -1,14 +1,14 @@
 /**
  * Stage 7 — ONDC / GeM positioning (narrative only).
  * Indiahandmade ↔ ONDC is a verified public fact (RULESBOOK).
- * LoomOS itself is NOT ONDC-integrated or GeM-integrated in this codebase.
+ * Nesavu itself is NOT ONDC-integrated or GeM-integrated in this codebase.
  */
 
-export function HowLoomOsFits() {
+export function HowNesavuFits() {
   return (
     <section aria-labelledby="fits-heading" className="mt-10">
       <h2 id="fits-heading" className="sr-only">
-        How LoomOS Fits
+        How Nesavu Fits
       </h2>
 
       {/* Explicit positioning vs integration */}
@@ -18,8 +18,8 @@ export function HowLoomOsFits() {
       >
         <p className="font-semibold">Positioning — not a live integration</p>
         <p className="mt-1 text-[#5c6570]">
-          This section explains where LoomOS would sit in the stack. It does{" "}
-          <strong className="text-[#1a1f24]">not</strong> mean LoomOS is
+          This section explains where Nesavu would sit in the stack. It does{" "}
+          <strong className="text-[#1a1f24]">not</strong> mean Nesavu is
           connected to the ONDC network or to GeM in this prototype. No ONDC or
           GeM API calls exist in this codebase.
         </p>
@@ -27,7 +27,7 @@ export function HowLoomOsFits() {
 
       {/* Positioning sentence */}
       <blockquote className="mt-8 border-l-4 border-[#1e3a5f] bg-[#fffdf8] px-5 py-4 font-[family-name:var(--font-loom-display)] text-xl font-semibold leading-snug text-[#1e3a5f]">
-        LoomOS isn&apos;t a competing marketplace — it&apos;s the
+        Nesavu isn&apos;t a competing marketplace — it&apos;s the
         decision-and-trust layer that could sit on top of ONDC-connected
         platforms like Indiahandmade.
       </blockquote>
@@ -59,15 +59,15 @@ export function HowLoomOsFits() {
         </p>
         <p>
           <strong>GeM</strong> (Government e-Marketplace) is existing public
-          procurement infrastructure for institutional buying. LoomOS does not
-          claim GeM integration here. The positioning point is the same: LoomOS
+          procurement infrastructure for institutional buying. Nesavu does not
+          claim GeM integration here. The positioning point is the same: Nesavu
           would help weavers decide and prove settlement trust{" "}
           <em>before</em> goods move through whatever channel already exists —
           ONDC-connected retail (e.g. Indiahandmade) or, later, institutional
           routes — instead of inventing a competing checkout.
         </p>
         <p className="rounded-lg border border-[#d9d2c4] bg-[#fffdf8] px-4 py-3 text-[#5c6570]">
-          <strong className="text-[#1a1f24]">In this prototype:</strong> LoomOS
+          <strong className="text-[#1a1f24]">In this prototype:</strong> Nesavu
           builds the decision, plan, payment-simulation, and verified
           transaction-record layers. Marketplace reach stays with networks and
           platforms that already exist. Wiring an actual ONDC network
@@ -88,16 +88,16 @@ function LayerDiagram() {
   return (
     <figure className="overflow-hidden rounded-2xl border border-[#d9d2c4] bg-[#fffdf8]">
       <figcaption className="sr-only">
-        Three layers: LoomOS decision and trust on top, ONDC-connected
+        Three layers: Nesavu decision and trust on top, ONDC-connected
         marketplaces such as Indiahandmade in the middle, buyers at the bottom.
         Conceptual positioning only.
       </figcaption>
 
       <div className="space-y-0 p-4 sm:p-6">
-        {/* Layer 1 — LoomOS */}
+        {/* Layer 1 — Nesavu */}
         <div className="relative rounded-xl border-2 border-[#1e3a5f] bg-[#d9e3f0] px-4 py-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#1e3a5f]">
-            Layer 1 · LoomOS
+            Layer 1 · Nesavu
           </p>
           <p className="mt-1 text-lg font-semibold text-[#1e3a5f]">
             Decision + trust layer
@@ -123,13 +123,13 @@ function LayerDiagram() {
           </p>
           <p className="mt-1 text-sm text-[#5c6570]">
             Example: <strong>Indiahandmade</strong> (Ministry of Textiles) —{" "}
-            <em>actually</em> ONDC-integrated today. LoomOS is not claiming that
+            <em>actually</em> ONDC-integrated today. Nesavu is not claiming that
             integration for itself.
           </p>
           <p className="mt-2 text-sm text-[#5c6570]">
             Nearby public infrastructure (context only): <strong>GeM</strong>{" "}
             for institutional procurement — cited as an existing channel type,
-            not as a LoomOS integration.
+            not as a Nesavu integration.
           </p>
         </div>
 
@@ -143,14 +143,14 @@ function LayerDiagram() {
           <p className="mt-1 text-lg font-semibold text-[#1a1f24]">Buyers</p>
           <p className="mt-1 text-sm text-[#5c6570]">
             Household and institutional purchasers reached via networks and
-            marketplaces that already exist — not via a LoomOS storefront.
+            marketplaces that already exist — not via a Nesavu storefront.
           </p>
         </div>
       </div>
 
       <p className="border-t border-[#d9d2c4] px-4 py-3 text-xs text-[#5c6570] sm:px-6">
         Diagram = architecture story for judges. Integration status = only what
-        is true today (Indiahandmade on ONDC; LoomOS not on ONDC/GeM in this
+        is true today (Indiahandmade on ONDC; Nesavu not on ONDC/GeM in this
         repo).
       </p>
     </figure>

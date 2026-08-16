@@ -137,6 +137,6 @@ export const DEMO_BUYERS = [
  * Answers: what does weaver #1 see with no history?
  */
 export const BOOTSTRAP_PLAN_NOTE =
-  "Before LoomOS has enough live settlements, the first buyer requirements are sourced by hand around Kanchipuram / Tamil Nadu — calls, co-op visits, WhatsApp — and entered so weaver #1 still gets a useful Buyer Signal.";
+  "Before Nesavu has enough live settlements, the first buyer requirements are sourced by hand around Kanchipuram / Tamil Nadu — calls, co-op visits, WhatsApp — and entered so weaver #1 still gets a useful Buyer Signal.";
 
 export const DEMO_MODE_BANNER_TEXT = "";

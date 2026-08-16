@@ -16,14 +16,14 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  title: "LoomOS",
+  title: "Nesavu",
   description:
     "Voice-first business operating system for Indian handloom weavers — what to weave, when to start, when you get paid.",
-  applicationName: "LoomOS",
+  applicationName: "Nesavu",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "LoomOS",
+    title: "Nesavu",
     statusBarStyle: "default",
   },
   icons: {

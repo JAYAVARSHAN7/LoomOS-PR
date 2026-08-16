@@ -205,7 +205,7 @@ export const DISTRICT_ZOOM = 12;
 /** Delhi NCT overview (between district and full state zoom) */
 export const DELHI_STATE_ZOOM = 11;
 
-/** Primary LoomOS map cluster pin — Kanchipuram */
+/** Primary Nesavu map cluster pin — Kanchipuram */
 export const PRIMARY_DEMAND = {
   region: "Tamil Nadu",
   district: "Kanchipuram",

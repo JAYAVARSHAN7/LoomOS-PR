@@ -53,7 +53,7 @@ export function computeBuyerSignal(
       note:
         count === 0
           ? "No open buyer requirements in our database for this category and region."
-          : "From LoomOS buyer requirements database (Stage 9 portal posts here).",
+          : "From Nesavu buyer requirements database (Stage 9 portal posts here).",
     },
   };
 }

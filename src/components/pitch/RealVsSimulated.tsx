@@ -67,7 +67,7 @@ const ROWS: { area: string; real: string; simulated: string }[] = [
   {
     area: "ONDC / GeM / NHDC",
     real: "Honest positioning + verified public facts cited correctly",
-    simulated: "No LoomOS integration APIs; NHDC = eligibility nudge copy only",
+    simulated: "No Nesavu integration APIs; NHDC = eligibility nudge copy only",
   },
   {
     area: "Coop capacity %",
@@ -126,7 +126,7 @@ export function RealVsSimulated() {
         persons or cooperatives. Auth uses real PostgreSQL + phone login (no OTP /
         SMS not wired). Official Cluster Match uses a checked-in seed parsed from
         public DC (Handlooms) Weavers Database campaign PDFs — not a live API and
-        not census population. LoomOS does not claim RBI licensing,
+        not census population. Nesavu does not claim RBI licensing,
         NHDC/ONDC/Bhashini integration, or a credit score / CIBIL product.
       </p>
     </section>

@@ -294,7 +294,7 @@ const en: Catalog = {
   "timeline.estimated": "Estimated",
   "timeline.nhdcTitle": "Check if you can get yarn help",
   "timeline.nhdcBody":
-    "NHDC's Raw Material Supply Scheme offers a 15% price subsidy on yarn, paid to your linked bank account via Direct Benefit Transfer. Ask your cooperative or check with NHDC whether you are eligible — LoomOS only reminds you; it does not file claims or connect to NHDC.",
+    "NHDC's Raw Material Supply Scheme offers a 15% price subsidy on yarn, paid to your linked bank account via Direct Benefit Transfer. Ask your cooperative or check with NHDC whether you are eligible — Nesavu only reminds you; it does not file claims or connect to NHDC.",
   "money.title": "Money coming your way",
   "money.subtitle": "See where each payment is — calm and clear.",
   "money.prototypeLabel": "",
@@ -479,7 +479,7 @@ const hi: Catalog = {
   "timeline.estimated": "अनुमानित",
   "timeline.nhdcTitle": "धागे की मदद मिल सकती है या नहीं देखें",
   "timeline.nhdcBody":
-    "NHDC कच्चे माल योजना में धागे पर 15% सब्सिडी DBT से बैंक में आती है। सहकारी या NHDC से पात्रता पूछें — LoomOS केवल याद दिलाता है, दावा नहीं भरता।",
+    "NHDC कच्चे माल योजना में धागे पर 15% सब्सिडी DBT से बैंक में आती है। सहकारी या NHDC से पात्रता पूछें — Nesavu केवल याद दिलाता है, दावा नहीं भरता।",
   "money.title": "आपके रास्ते में पैसे",
   "money.subtitle": "हर भुगतान कहाँ है — शांत और साफ़ देखें।",
   "money.prototypeLabel": "",
@@ -665,7 +665,7 @@ const ta: Catalog = {
   "timeline.estimated": "மதிப்பீடு",
   "timeline.nhdcTitle": "நூல் உதவி கிடைக்குமா எனப் பாருங்கள்",
   "timeline.nhdcBody":
-    "NHDC மூலப்பொருள் திட்டம் நூலுக்கு 15% மானியம் DBT மூலம் வழங்குகிறது. கூட்டுறவு அல்லது NHDC-இடம் தகுதி கேளுங்கள் — LoomOS நினைவூட்டுகிறது மட்டும்; விண்ணப்பம் செய்யாது.",
+    "NHDC மூலப்பொருள் திட்டம் நூலுக்கு 15% மானியம் DBT மூலம் வழங்குகிறது. கூட்டுறவு அல்லது NHDC-இடம் தகுதி கேளுங்கள் — Nesavu நினைவூட்டுகிறது மட்டும்; விண்ணப்பம் செய்யாது.",
   "money.title": "உங்களுக்கு வரும் பணம்",
   "money.subtitle": "ஒவ்வொரு கட்டணமும் எங்கே — அமைதியாகத் தெளிவாக.",
   "money.prototypeLabel": "",
@@ -846,7 +846,7 @@ const te: Catalog = {
   "timeline.estimated": "అంచనా",
   "timeline.nhdcTitle": "నూలు సహాయం పొందవచ్చో చూడండి",
   "timeline.nhdcBody":
-    "NHDC ముడి పదార్థ పథకం నూలుపై 15% సబ్సిడీ DBT ద్వారా ఇస్తుంది. సహకారం లేదా NHDC వద్ద అర్హత అడగండి — LoomOS గుర్తు మాత్రమే; దావా వేయదు.",
+    "NHDC ముడి పదార్థ పథకం నూలుపై 15% సబ్సిడీ DBT ద్వారా ఇస్తుంది. సహకారం లేదా NHDC వద్ద అర్హత అడగండి — Nesavu గుర్తు మాత్రమే; దావా వేయదు.",
   "money.title": "మీ వైపు వస్తున్న డబ్బు",
   "money.subtitle": "ప్రతి చెల్లింపు ఎక్కడ ఉందో — ప్రశాంతంగా, స్పష్టంగా.",
   "money.prototypeLabel": "ప్రోటోటైప్ / సిమ్యులేటెడ్.",
@@ -1027,7 +1027,7 @@ const kn: Catalog = {
   "timeline.estimated": "ಅಂದಾಜು",
   "timeline.nhdcTitle": "ನೂಲು ಸಹಾಯ ಸಿಗುತ್ತದೆಯೇ ನೋಡಿ",
   "timeline.nhdcBody":
-    "NHDC ಕಚ್ಚಾ ವಸ್ತು ಯೋಜನೆ ನೂಲಿಗೆ 15% ಸಬ್ಸಿಡಿ DBT ಮೂಲಕ ನೀಡುತ್ತದೆ. ಸಹಕಾರ ಅಥವಾ NHDC ಬಳಿ ಅರ್ಹತೆ ಕೇಳಿ — LoomOS ನೆನಪು ಮಾತ್ರ; ಅರ್ಜಿ ಸಲ್ಲಿಸುವುದಿಲ್ಲ.",
+    "NHDC ಕಚ್ಚಾ ವಸ್ತು ಯೋಜನೆ ನೂಲಿಗೆ 15% ಸಬ್ಸಿಡಿ DBT ಮೂಲಕ ನೀಡುತ್ತದೆ. ಸಹಕಾರ ಅಥವಾ NHDC ಬಳಿ ಅರ್ಹತೆ ಕೇಳಿ — Nesavu ನೆನಪು ಮಾತ್ರ; ಅರ್ಜಿ ಸಲ್ಲಿಸುವುದಿಲ್ಲ.",
   "money.title": "ನಿಮ್ಮ ಕಡೆಗೆ ಬರುವ ಹಣ",
   "money.subtitle": "ಪ್ರತಿ ಪಾವತಿ ಎಲ್ಲಿದೆ — ಶಾಂತವಾಗಿ, ಸ್ಪಷ್ಟವಾಗಿ.",
   "money.prototypeLabel": "ಪ್ರೊಟೊಟೈಪ್ / ಸಿಮ್ಯುಲೇಟೆಡ್.",
@@ -1213,7 +1213,7 @@ const bn: Catalog = {
   "timeline.estimated": "আনুমানিক",
   "timeline.nhdcTitle": "সুতার সাহায্য পাওয়া যায় কিনা দেখুন",
   "timeline.nhdcBody":
-    "NHDC কাঁচামাল সরবরাহ প্রকল্পে সুতার উপর ১৫% ভর্তুকি DBT-তে আসে। সমবায় বা NHDC-তে যোগ্যতা জিজ্ঞাসা করুন — LoomOS শুধু মনে করায়; দাবি জমা দেয় না।",
+    "NHDC কাঁচামাল সরবরাহ প্রকল্পে সুতার উপর ১৫% ভর্তুকি DBT-তে আসে। সমবায় বা NHDC-তে যোগ্যতা জিজ্ঞাসা করুন — Nesavu শুধু মনে করায়; দাবি জমা দেয় না।",
   "money.title": "আপনার পথে আসা টাকা",
   "money.subtitle": "প্রতিটি পেমেন্ট কোথায় — শান্ত ও পরিষ্কার।",
   "money.prototypeLabel": "প্রোটোটাইপ / সিমুলেটেড।",
@@ -1399,7 +1399,7 @@ const as: Catalog = {
   "timeline.estimated": "আনুমানিক",
   "timeline.nhdcTitle": "সূতাৰ সহায় পোৱা যায় নে চাওক",
   "timeline.nhdcBody":
-    "NHDC কেঁচা সামগ্ৰী যোগান আঁচনিত সূতাত ১৫% ৰাজসাহায্য DBT-ত আহে। সমবায় বা NHDC-ত যোগ্যতা সোধক — LoomOS কেৱল মনত পেলায়; দাবী দাখিল নকৰে।",
+    "NHDC কেঁচা সামগ্ৰী যোগান আঁচনিত সূতাত ১৫% ৰাজসাহায্য DBT-ত আহে। সমবায় বা NHDC-ত যোগ্যতা সোধক — Nesavu কেৱল মনত পেলায়; দাবী দাখিল নকৰে।",
   "money.title": "আপোনাৰ ফালে অহা টকা",
   "money.subtitle": "প্ৰতিটো পেমেণ্ট ক'ত আছে — শান্ত আৰু স্পষ্ট।",
   "money.prototypeLabel": "প্ৰ'ট'টাইপ / ছিমুলেটেড।",

@@ -150,7 +150,7 @@ const en: ExtraCatalog = {
   "festival.later": "Later festival season (sample)",
   "pitch.planEyebrow": "Plan · 3rd tab · reverse production",
   "pitch.planBody":
-    "After Orders shows demand, pick what you will weave and when it must be ready. LoomOS works the calendar backward so you know when to buy yarn and when money is projected.",
+    "After Orders shows demand, pick what you will weave and when it must be ready. Nesavu works the calendar backward so you know when to buy yarn and when money is projected.",
   "pitch.planOneLiner":
     "Buyer/festival date → start date → yarn date → projected payment — timing comes after you see the order.",
   "pitch.stepWhat": "What",
@@ -295,7 +295,7 @@ const hi: ExtraCatalog = {
   "festival.later": "बाद का त्योहार सीज़न (नमूना)",
   "pitch.planEyebrow": "योजना · उल्टी उत्पादन समयरेखा",
   "pitch.planBody":
-    "क्या बुनेंगे और कब तैयार चाहिए चुनें। LoomOS कैलेंडर पीछे से जोड़ता है — सूत कब खरीदें और पैसे कब मिल सकते हैं।",
+    "क्या बुनेंगे और कब तैयार चाहिए चुनें। Nesavu कैलेंडर पीछे से जोड़ता है — सूत कब खरीदें और पैसे कब मिल सकते हैं।",
   "pitch.planOneLiner":
     "एक पंक्ति में: खरीदार/त्योहार तिथि → शुरू तिथि → सूत तिथि → अनुमानित भुगतान — टू-डू लिस्ट नहीं, निर्णय समयरेखा।",
   "pitch.stepWhat": "क्या",
@@ -436,7 +436,7 @@ const ta: ExtraCatalog = {
   "festival.later": "பிந்தைய திருவிழா காலம் (மாதிரி)",
   "pitch.planEyebrow": "திட்டம் · பின்னோக்கிய உற்பத்தி",
   "pitch.planBody":
-    "என்ன நெசவு செய்வீர்கள், எப்போது தயாராக வேண்டும் என்பதைத் தேர்வு செய்க. நூல் வாங்கும் நாள் மற்றும் பணம் வரும் நாளை LoomOS கணக்கிடும்.",
+    "என்ன நெசவு செய்வீர்கள், எப்போது தயாராக வேண்டும் என்பதைத் தேர்வு செய்க. நூல் வாங்கும் நாள் மற்றும் பணம் வரும் நாளை Nesavu கணக்கிடும்.",
   "pitch.planOneLiner":
     "ஒரு வரியில்: வாங்குநர்/திருவிழா தேதி → தொடக்கம் → நூல் → எதிர்பார்க்கும் பணம்.",
   "pitch.stepWhat": "என்ன",
@@ -563,7 +563,7 @@ const te: ExtraCatalog = {
   "festival.later": "తర్వాతి పండుగ సీజన్ (నమూనా)",
   "pitch.planEyebrow": "ప్లాన్ · రివర్స్ ప్రొడక్షన్",
   "pitch.planBody":
-    "ఏమి నేస్తారు, ఎప్పటికి సిద్ధం కావాలో ఎంచుకోండి. నూలు మరియు డబ్బు తేదీలను LoomOS లెక్కిస్తుంది.",
+    "ఏమి నేస్తారు, ఎప్పటికి సిద్ధం కావాలో ఎంచుకోండి. నూలు మరియు డబ్బు తేదీలను Nesavu లెక్కిస్తుంది.",
   "pitch.planOneLiner":
     "ఒక వాక్యం: కొనుగోలుదారు/పండుగ తేదీ → ప్రారంభం → నూలు → అంచనా చెల్లింపు.",
   "pitch.stepWhat": "ఏమి",
@@ -689,7 +689,7 @@ const kn: ExtraCatalog = {
   "festival.later": "ನಂತರದ ಹಬ್ಬದ ಋತು (ಮಾದರಿ)",
   "pitch.planEyebrow": "ಯೋಜನೆ · ರಿವರ್ಸ್ ಉತ್ಪಾದನೆ",
   "pitch.planBody":
-    "ಏನು ನೇಯುವಿರಿ, ಯಾವಾಗ ಸಿದ್ಧವಾಗಬೇಕು ಆಯ್ಕೆಮಾಡಿ. ನೂಲು ಮತ್ತು ಹಣದ ದಿನಾಂಕಗಳನ್ನು LoomOS ಲೆಕ್ಕಹಾಕುತ್ತದೆ.",
+    "ಏನು ನೇಯುವಿರಿ, ಯಾವಾಗ ಸಿದ್ಧವಾಗಬೇಕು ಆಯ್ಕೆಮಾಡಿ. ನೂಲು ಮತ್ತು ಹಣದ ದಿನಾಂಕಗಳನ್ನು Nesavu ಲೆಕ್ಕಹಾಕುತ್ತದೆ.",
   "pitch.planOneLiner":
     "ಒಂದು ಸಾಲು: ಖರೀದಿದಾರ/ಹಬ್ಬ ದಿನಾಂಕ → ಪ್ರಾರಂಭ → ನೂಲು → ಅಂದಾಜು ಪಾವತಿ.",
   "pitch.stepWhat": "ಏನು",
@@ -815,7 +815,7 @@ const bn: ExtraCatalog = {
   "festival.later": "পরের উৎসব মৌসুম (নমুনা)",
   "pitch.planEyebrow": "পরিকল্পনা · উল্টো উৎপাদন",
   "pitch.planBody":
-    "কী বুনবেন ও কখন তৈরি চাই বেছে নিন। সুতো ও টাকার তারিখ LoomOS হিসাব করে।",
+    "কী বুনবেন ও কখন তৈরি চাই বেছে নিন। সুতো ও টাকার তারিখ Nesavu হিসাব করে।",
   "pitch.planOneLiner":
     "এক লাইনে: ক্রেতা/উৎসব তারিখ → শুরু → সুতো → আনুমানিক পেমেন্ট।",
   "pitch.stepWhat": "কী",
@@ -941,7 +941,7 @@ const as: ExtraCatalog = {
   "festival.later": "পিছৰ উৎসৱৰ সময় (নমুনা)",
   "pitch.planEyebrow": "পৰিকল্পনা · উলটা উৎপাদন",
   "pitch.planBody":
-    "কি বোৱা হ'ব আৰু কেতিয়া সাজু লাগে বাছক। সূতা আৰু টকাৰ তাৰিখ LoomOS গণনা কৰে।",
+    "কি বোৱা হ'ব আৰু কেতিয়া সাজু লাগে বাছক। সূতা আৰু টকাৰ তাৰিখ Nesavu গণনা কৰে।",
   "pitch.planOneLiner":
     "এটা শাৰীত: ক্ৰেতা/উৎসৱ তাৰিখ → আৰম্ভ → সূতা → আনুমানিক পেমেণ্ট।",
   "pitch.stepWhat": "কি",

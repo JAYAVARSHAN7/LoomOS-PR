@@ -1,7 +1,7 @@
 /**
  * Order ↔ Plan link helpers.
  *
- * LoomOS splits three related concepts (JSON store today — not Prisma):
+ * Nesavu splits three related concepts (JSON store today — not Prisma):
  *
  * 1. **BuyerRequirement** (`Orders` tab) — open demand from a boutique/buyer.
  *    Keys: `id` (requirement), `buyerId`, `buyerName`.

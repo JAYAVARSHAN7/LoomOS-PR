@@ -124,7 +124,7 @@ export const STATE_CLUSTERS: Record<string, string[]> = {
   Meghalaya: ["Shillong"],
   Sikkim: ["Gangtok"],
   /**
-   * Delhi NCT — primary LoomOS demand geography (pitch around IIT Delhi).
+   * Delhi NCT — primary Nesavu demand geography (pitch around IIT Delhi).
    * Kept for demo seed weavers / map focus.
    */
   Delhi: [

@@ -1,6 +1,6 @@
 /**
- * Shared pitch-friendly explainers for Plan / Money / Buyer surfaces.
- * Plain English for demo judges; keeps the story above the controls.
+ * Shared pitch-friendly explainers — iconic / short-label mode.
+ * Body text is optional so screens stay visual-first for kids.
  */
 
 export function PitchHero({
@@ -10,17 +10,24 @@ export function PitchHero({
 }: {
   eyebrow: string;
   title: string;
-  body: string;
+  body?: string;
 }) {
   return (
-    <header className="rounded-2xl border border-loom-border bg-gradient-to-br from-loom-primary-soft/80 via-loom-surface to-loom-bg px-4 py-4 shadow-[var(--loom-shadow)]">
-      <p className="text-xs font-semibold uppercase tracking-wide text-loom-primary">
-        {eyebrow}
-      </p>
-      <h1 className="mt-1 font-[family-name:var(--font-loom-display)] text-weaver-xl font-semibold leading-snug text-loom-ink">
-        {title}
-      </h1>
-      <p className="mt-2 text-base leading-snug text-loom-muted">{body}</p>
+    <header className="flex items-center gap-3 px-0.5 py-1">
+      <span
+        className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-loom-primary text-sm font-bold text-white"
+        aria-hidden
+      >
+        {eyebrow.slice(0, 1).toUpperCase()}
+      </span>
+      <div className="min-w-0">
+        <h1 className="font-[family-name:var(--font-loom-display)] text-2xl font-semibold leading-tight tracking-tight text-loom-ink">
+          {title}
+        </h1>
+        {body ? (
+          <p className="mt-0.5 line-clamp-1 text-sm text-loom-muted">{body}</p>
+        ) : null}
+      </div>
     </header>
   );
 }
@@ -38,21 +45,23 @@ export function PitchSteps({
     <ol className="flex flex-wrap gap-2" aria-label="How this screen works">
       {steps.map((s) => {
         const on = active === s.n;
-        const className = `flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition ${
+        const className = `flex min-w-[4.5rem] flex-col items-center gap-1 rounded-2xl border px-2.5 py-2 text-xs font-bold transition ${
           on
             ? "border-loom-primary bg-loom-primary text-white"
-            : "border-loom-border bg-loom-surface text-loom-ink"
+            : "border-loom-border bg-white text-loom-ink"
         } ${onSelect ? "cursor-pointer hover:border-loom-primary" : ""}`;
         const inner = (
           <>
             <span
-              className={`flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${
+              className={`flex h-8 w-8 items-center justify-center rounded-xl text-sm font-bold ${
                 on ? "bg-white/20" : "bg-loom-primary-soft text-loom-primary"
               }`}
             >
               {s.n}
             </span>
-            {s.label}
+            <span className="line-clamp-1 max-w-[4.5rem] text-center">
+              {s.label}
+            </span>
           </>
         );
         return (

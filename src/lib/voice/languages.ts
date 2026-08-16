@@ -16,8 +16,8 @@ export const LANGUAGE_OPTIONS = [
 
 export type LanguageCode = (typeof LANGUAGE_OPTIONS)[number]["code"];
 
-export const LANGUAGE_STORAGE_KEY = "loomos-ui-lang-v2";
-export const LANGUAGE_CHANGE_EVENT = "loomos-language-change";
+export const LANGUAGE_STORAGE_KEY = "nesavu-ui-lang-v2";
+export const LANGUAGE_CHANGE_EVENT = "nesavu-language-change";
 
 /** Demo tip: Web Speech is most reliable in Chrome. */
 export const VOICE_DEMO_NOTE =

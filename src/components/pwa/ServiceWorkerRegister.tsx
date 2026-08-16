@@ -16,7 +16,7 @@ export function ServiceWorkerRegister() {
       const keys = await caches.keys();
       await Promise.all(
         keys
-          .filter((k) => k.startsWith("loomos-") || k.includes("workbox"))
+          .filter((k) => k.startsWith("nesavu-") || k.includes("workbox"))
           .map((k) => caches.delete(k)),
       );
     };

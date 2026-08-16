@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "LoomOS Admin",
+  title: "Nesavu Admin",
   description: "Team tools for demand inputs — not weaver-facing.",
 };
 
@@ -40,7 +40,7 @@ export default function AdminHomePage() {
       <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">
         Team only
       </p>
-      <h1 className="mt-1 text-2xl font-semibold text-slate-900">LoomOS admin</h1>
+      <h1 className="mt-1 text-2xl font-semibold text-slate-900">Nesavu admin</h1>
       <p className="mt-2 text-base text-slate-600">
         Demand-intelligence inputs. Changes here move the weaver Home demand
         score. This is not the weaver app.

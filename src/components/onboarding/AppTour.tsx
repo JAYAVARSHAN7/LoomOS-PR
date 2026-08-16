@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 
-const TOUR_FLAG = "loomos-tour-pending";
-const TOUR_DONE = "loomos-tour-done";
+const TOUR_FLAG = "nesavu-tour-pending";
+const TOUR_DONE = "nesavu-tour-done";
 
 export function markTourPending() {
   try {
@@ -37,7 +37,7 @@ const STEPS = [
   {
     href: "/",
     title: "Home — today’s advice",
-    body: "LoomOS answers what to weave from demand signals. Sample accounts already have a full story.",
+    body: "Nesavu answers what to weave from demand signals. Sample accounts already have a full story.",
   },
   {
     href: "/orders",
@@ -47,7 +47,7 @@ const STEPS = [
   {
     href: "/plan",
     title: "Plan — when to start",
-    body: "Pick a ready date. LoomOS works backward — yarn → start → finish → projected money.",
+    body: "Pick a ready date. Nesavu works backward — yarn → start → finish → projected money.",
   },
   {
     href: "/money",

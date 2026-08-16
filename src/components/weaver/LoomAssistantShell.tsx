@@ -11,7 +11,7 @@ export const LOOM_ASSISTANT_OPEN_EVENT = "loom:open-assistant";
 /** Start voice ask inside the open assistant sheet. */
 export const LOOM_ASSISTANT_VOICE_EVENT = "loom:assistant-voice";
 
-const INTRO_KEY = "loomos-assistant-intro-v4";
+const INTRO_KEY = "nesavu-assistant-intro-v4";
 
 export function openLoomAssistant() {
   window.dispatchEvent(new CustomEvent(LOOM_ASSISTANT_OPEN_EVENT));
@@ -91,9 +91,9 @@ export function LoomAssistantShell() {
   useEffect(() => {
     let cancelled = false;
     try {
-      sessionStorage.removeItem("loomos-assistant-session-opened");
-      sessionStorage.removeItem("loomos-assistant-auto-open-v2");
-      sessionStorage.removeItem("loomos-assistant-intro-v3");
+      sessionStorage.removeItem("nesavu-assistant-session-opened");
+      sessionStorage.removeItem("nesavu-assistant-auto-open-v2");
+      sessionStorage.removeItem("nesavu-assistant-intro-v3");
       if (sessionStorage.getItem(INTRO_KEY) === "1") return;
     } catch {
       /* private mode */

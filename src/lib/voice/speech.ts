@@ -44,7 +44,7 @@ export async function speakRecommendation(
   options: SpeakOptions = {},
 ): Promise<void> {
   if (!isSpeechSynthesisAvailable()) {
-    console.warn("[LoomOS voice] speechSynthesis not available");
+    console.warn("[Nesavu voice] speechSynthesis not available");
     return;
   }
 
@@ -69,7 +69,7 @@ export async function speakRecommendation(
   return new Promise((resolve, reject) => {
     utterance.onend = () => resolve();
     utterance.onerror = (e) => {
-      console.warn("[LoomOS voice] TTS error", e);
+      console.warn("[Nesavu voice] TTS error", e);
       reject(e.error);
     };
     window.speechSynthesis.speak(utterance);

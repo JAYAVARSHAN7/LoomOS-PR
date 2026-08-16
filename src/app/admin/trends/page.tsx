@@ -38,7 +38,7 @@ export default function AdminTrendsPage() {
     <div className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-2xl font-semibold">Manual regional interest</h1>
       <p className="mt-2 text-sm text-slate-600">
-        Google&apos;s Trends API is access-gated — LoomOS does{" "}
+        Google&apos;s Trends API is access-gated — Nesavu does{" "}
         <strong>not</strong> call it. Before a demo, open the public Google
         Trends website, read a 0–100 interest level for a category/region, and
         type it here. The weaver Why? panel labels it{" "}

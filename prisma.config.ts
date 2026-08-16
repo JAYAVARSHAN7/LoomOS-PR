@@ -9,7 +9,7 @@ const raw = process.env.DATABASE_URL?.trim() ?? "";
 const url =
   raw && !raw.startsWith("file:")
     ? raw
-    : "postgresql://postgres:postgres@localhost:5432/loomos?sslmode=disable";
+    : "postgresql://postgres:postgres@localhost:5432/nesavu?sslmode=disable";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",

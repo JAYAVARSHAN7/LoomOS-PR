@@ -33,7 +33,7 @@ export class DevOtpProvider implements OtpDelivery {
  *   MSG91_SENDER       — optional 6-char sender id
  *   MSG91_OTP_VAR      — template variable name for the code (default VAR1)
  *
- * Template example: "Your LoomOS code is ##VAR1##. Valid 10 minutes."
+ * Template example: "Your Nesavu code is ##VAR1##. Valid 10 minutes."
  * We still verify OTP in our DB — MSG91 only delivers the SMS.
  */
 export class Msg91OtpProvider implements OtpDelivery {
@@ -117,7 +117,7 @@ export class TwilioOtpProvider implements OtpDelivery {
     const params = new URLSearchParams({
       To: to,
       From: from,
-      Body: `Your LoomOS sign-in code is ${code}. Valid for 10 minutes.`,
+      Body: `Your Nesavu sign-in code is ${code}. Valid for 10 minutes.`,
     });
 
     const res = await fetch(

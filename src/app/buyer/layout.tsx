@@ -16,7 +16,7 @@ export default function BuyerLayout({
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
           <div>
             <Link href="/buyer" className="text-lg font-semibold text-slate-900">
-              LoomOS Buyer Portal
+              Nesavu Buyer Portal
             </Link>
             <p className="text-xs text-slate-500">
               Boutique / exporter tools

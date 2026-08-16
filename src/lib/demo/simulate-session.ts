@@ -1,4 +1,4 @@
-export const SIM_EPOCH_COOKIE = "loomos_sim_epoch";
+export const SIM_EPOCH_COOKIE = "nesavu_sim_epoch";
 
 /**
  * Per-login simulated weaver pipeline for the pitch.

@@ -26,7 +26,7 @@ function getHeatLayer(): HeatFactory {
   return factory.bind(L) as HeatFactory;
 }
 
-/** LoomOS heat — cream → amber → brown → rust (no blue). */
+/** Nesavu heat — cream → amber → brown → rust (no blue). */
 export const LOOM_HEAT_GRADIENT: Record<number, string> = {
   0.15: "#f5e6b8",
   0.35: "#e0b45a",

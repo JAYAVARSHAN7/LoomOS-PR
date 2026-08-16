@@ -6,7 +6,7 @@
  * listings for 2026 where lunar festivals apply. Regional demand windows
  * around peaks are intentional for production planning.
  *
- * District tags map to LoomOS handloom hubs in `STATE_DISTRICTS` (weaving towns),
+ * District tags map to Nesavu handloom hubs in `STATE_DISTRICTS` (weaving towns),
  * not every revenue district. Empty `districts` = statewide / pan-region demand.
  */
 

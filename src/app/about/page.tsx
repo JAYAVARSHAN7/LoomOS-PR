@@ -1,17 +1,17 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { HowLoomOsFits } from "@/components/pitch/HowLoomOsFits";
+import { HowNesavuFits } from "@/components/pitch/HowNesavuFits";
 import { RealVsSimulated } from "@/components/pitch/RealVsSimulated";
 import { DEMO_CLUSTER } from "@/lib/demo/cluster";
 
 export const metadata: Metadata = {
-  title: "How LoomOS Fits · About",
+  title: "How Nesavu Fits · About",
   description:
-    "Positioning: LoomOS as a decision-and-trust layer above ONDC-connected marketplaces — not a competing marketplace, and not an ONDC network integration in this prototype.",
+    "Positioning: Nesavu as a decision-and-trust layer above ONDC-connected marketplaces — not a competing marketplace, and not an ONDC network integration in this prototype.",
 };
 
 /**
- * About page — how LoomOS sits in the stack.
+ * About page — how Nesavu sits in the stack.
  */
 export default function AboutPage() {
   return (
@@ -22,7 +22,7 @@ export default function AboutPage() {
             href="/"
             className="font-[family-name:var(--font-loom-display)] text-2xl font-semibold text-[#1e3a5f]"
           >
-            LoomOS
+            Nesavu
           </Link>
           <nav className="flex gap-4 text-sm font-semibold text-[#5c6570]">
             <Link href="/" className="hover:text-[#1e3a5f]">
@@ -43,10 +43,10 @@ export default function AboutPage() {
           About
         </p>
         <h1 className="mt-2 font-[family-name:var(--font-loom-display)] text-3xl font-semibold tracking-tight text-[#1a1f24]">
-          How LoomOS fits
+          How Nesavu fits
         </h1>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed text-[#5c6570]">
-          LoomOS is a daily decision copilot for handloom weavers — what to
+          Nesavu is a daily decision copilot for handloom weavers — what to
           weave, when to start, when money arrives — not another place to list
           products.
         </p>
@@ -96,7 +96,7 @@ export default function AboutPage() {
           </p>
         </section>
 
-        <HowLoomOsFits />
+        <HowNesavuFits />
 
         <RealVsSimulated />
       </main>

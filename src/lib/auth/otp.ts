@@ -6,7 +6,7 @@ const OTP_TTL_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
 
 function pepper(): string {
-  return process.env.OTP_PEPPER ?? "loomos-dev-otp-pepper";
+  return process.env.OTP_PEPPER ?? "nesavu-dev-otp-pepper";
 }
 
 export function hashOtp(code: string): string {

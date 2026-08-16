@@ -33,7 +33,7 @@ function requireDatabaseUrl(): string {
 function createPrismaClient(): PrismaClient {
   const connectionString = requireDatabaseUrl();
   if (process.env.NODE_ENV !== "production") {
-    console.info("[LoomOS] Prisma Neon connected");
+    console.info("[Nesavu] Prisma Neon connected");
   }
   const adapter = new PrismaNeon({ connectionString });
   return new PrismaClient({ adapter });

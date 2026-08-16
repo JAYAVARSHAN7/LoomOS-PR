@@ -13,7 +13,7 @@ type Props = { params: Promise<{ shareId: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { shareId } = await params;
   return {
-    title: "Verified Transaction Record · LoomOS",
+    title: "Verified Transaction Record · Nesavu",
     description:
       "A verified history of completed, on-time orders — a factual record, not a financial product.",
     robots: shareId ? "noindex" : "noindex",

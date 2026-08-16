@@ -1,5 +1,5 @@
-/* LoomOS offline shell — caches app shell + last JSON API responses for weak internet. */
-const CACHE_VERSION = "loomos-offline-v1";
+/* Nesavu offline shell — caches app shell + last JSON API responses for weak internet. */
+const CACHE_VERSION = "nesavu-offline-v1";
 const SHELL = ["/", "/plan", "/money", "/orders", "/profile", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

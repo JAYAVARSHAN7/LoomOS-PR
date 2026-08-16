@@ -12,7 +12,7 @@ export default function AdminLayout({
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-3 px-4 py-3">
           <Link href="/admin" className="font-semibold text-slate-900">
-            LoomOS Admin
+            Nesavu Admin
           </Link>
           <nav className="flex flex-wrap gap-3 text-sm">
             <Link href="/admin/requirements" className="text-slate-600 underline">

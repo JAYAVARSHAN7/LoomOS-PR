@@ -1,4 +1,4 @@
-# LoomOS
+# Nesavu
 
 Voice-first decision copilot for Indian handloom weavers (Next.js).
 
@@ -40,4 +40,4 @@ See [AUTH.md](./AUTH.md).
 
 - Next.js 16 + React + Tailwind
 - Prisma + PostgreSQL for identity / sessions
-- JSON store (`data/loomos-store.json`) for demand, payments, wallet (still simulated money)
+- JSON store (`data/nesavu-store.json`) for demand, payments, wallet (still simulated money)

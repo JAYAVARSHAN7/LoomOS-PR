@@ -1,6 +1,6 @@
-# LoomOS — Build Blueprint
+# Nesavu — Build Blueprint
 
-A step-by-step set of copy-paste prompts for turning the LoomOS pitch into a working prototype, with grounding rules baked in so whatever coding agent executes these doesn't invent facts, features, or fake integrations along the way.
+A step-by-step set of copy-paste prompts for turning the Nesavu pitch into a working prototype, with grounding rules baked in so whatever coding agent executes these doesn't invent facts, features, or fake integrations along the way.
 
 ## How to use this
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Ingest DC (Handlooms) Weavers Database PDFs into LoomOS seed JSON.
+Ingest DC (Handlooms) Weavers Database PDFs into Nesavu seed JSON.
 
 - Downloads public campaign PDFs from handlooms.nic.in
 - Writes data/gov-state-rollups.json (summary table)
@@ -36,7 +36,7 @@ BASE = "https://handlooms.nic.in/assets/img/Weavers%20Database/"
 INDEX_URL = "https://handlooms.nic.in/weavers_database.php"
 AS_OF = "2026-07-31"
 
-# PDF key → (loomos state name, filename)
+# PDF key → (nesavu state name, filename)
 STATE_PDFS: dict[str, tuple[str, str]] = {
     "andhra-pradesh": ("Andhra Pradesh", "AndhraPradesh637322639016656206.pdf"),
     "arunachal-pradesh": (
@@ -75,7 +75,7 @@ STATE_PDFS: dict[str, tuple[str, str]] = {
 
 COMPLETE_PDF = "Complete%20list%20district.pdf"
 
-# Summary-table state labels → LoomOS state
+# Summary-table state labels → Nesavu state
 SUMMARY_STATE_MAP = {
     "andhra pradesh": "Andhra Pradesh",
     "arunachal pradesh": "Arunachal Pradesh",
@@ -370,7 +370,7 @@ def download(url: str, dest: Path) -> Path:
     if dest.exists() and dest.stat().st_size > 1000:
         return dest
     print(f"  download {dest.name} …")
-    req = urllib.request.Request(url, headers={"User-Agent": "LoomOS-ingest/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Nesavu-ingest/1.0"})
     with urllib.request.urlopen(req, timeout=120) as resp, open(dest, "wb") as f:
         f.write(resp.read())
     return dest
@@ -659,7 +659,7 @@ def density_from_counts(counts: list[int]) -> dict[int, int]:
 
 
 def main() -> int:
-    print("LoomOS — ingest DC(HL) Weavers Database")
+    print("Nesavu — ingest DC(HL) Weavers Database")
     CACHE.mkdir(parents=True, exist_ok=True)
 
     complete_path = download(BASE + COMPLETE_PDF, CACHE / "complete-list-district.pdf")

@@ -80,7 +80,7 @@ function categoryLabel(id: DemandCategoryId): string {
  * - Category / product affinity (0–10)
  * - GI product signal (0–7)
  * - Award presence (0–3)
- * - LoomOS soft signal (0–5): open requirements in that state
+ * - Nesavu soft signal (0–5): open requirements in that state
  */
 export function scoreGovCluster(
   entry: GovWeaversClusterEntry,
@@ -128,7 +128,7 @@ export function scoreGovCluster(
     detail:
       listed > 0
         ? `${societyTypeLabel(entry.societyType)} “${entry.societyName}” — ${listed} district-matched campaign listing row(s) in the Weavers Database PDF.`
-        : `${societyTypeLabel(entry.societyType)} “${entry.societyName}” appears in the LoomOS hub seed mapped to DC(HL) Weavers Database coverage.`,
+        : `${societyTypeLabel(entry.societyType)} “${entry.societyName}” appears in the Nesavu hub seed mapped to DC(HL) Weavers Database coverage.`,
   });
 
   const density = clamp100((entry.densityWeight / 100) * 20);
@@ -184,13 +184,13 @@ export function scoreGovCluster(
   const loomOsOpen = openInState;
   const soft = clamp100(Math.min(5, openInState * 2));
   reasons.push({
-    id: "loomos",
-    label: "LoomOS open demand (soft)",
+    id: "nesavu",
+    label: "Nesavu open demand (soft)",
     points: soft,
     detail:
       openInState === 0
-        ? "No open LoomOS buyer requirements in this state right now."
-        : `${openInState} open LoomOS requirement(s) in ${entry.state} (app store — separate from gov list).`,
+        ? "No open Nesavu buyer requirements in this state right now."
+        : `${openInState} open Nesavu requirement(s) in ${entry.state} (app store — separate from gov list).`,
   });
 
   const score = clamp100(
@@ -259,7 +259,7 @@ export async function matchOfficialClusters(
     meta: seed.meta,
     sourceChip: GOV_WEAVERS_SOURCE_CHIP,
     formulaNote:
-      "Score = Geographic fit (≤40) + Official campaign listing (15) + Campaign listing density (≤20) + Category/product (≤10) + GI (≤7) + Awards (≤3) + LoomOS soft signal (≤5), clamped to 100.",
+      "Score = Geographic fit (≤40) + Official campaign listing (15) + Campaign listing density (≤20) + Category/product (≤10) + GI (≤7) + Awards (≤3) + Nesavu soft signal (≤5), clamped to 100.",
     results,
   };
 }

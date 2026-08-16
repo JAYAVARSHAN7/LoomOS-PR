@@ -333,7 +333,7 @@ export type DemandHeatScope = "district" | "state" | "national";
 
 export type HeatFocus = {
   scope: DemandHeatScope;
-  /** State / UT — default Delhi for LoomOS pitch */
+  /** State / UT — default Delhi for Nesavu pitch */
   region?: string;
   /** District / micro-hub — default IIT Delhi */
   district?: string;

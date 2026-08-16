@@ -35,7 +35,7 @@ import {
 } from "@/lib/demand/order-plan";
 import { cachedJson } from "@/lib/client-cache";
 
-const STORAGE_KEY = "loomos-production-defaults";
+const STORAGE_KEY = "nesavu-production-defaults";
 
 function loadDefaults(): ProductionDefaults {
   if (typeof window === "undefined") return DEFAULT_PRODUCTION;

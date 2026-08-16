@@ -2,7 +2,7 @@
  * Stage 6 — Verified Transaction Record.
  *
  * FRAMING (do not dilute):
- * This is a factual record of completed, on-time settlements from LoomOS
+ * This is a factual record of completed, on-time settlements from Nesavu
  * Stage 4 data. It is NOT a credit score, NOT a credit report, and NOT a
  * guarantee that any bank or NBFC will do anything with it.
  * Never use "credit score," "CIBIL," or "loan" in user-facing copy.
@@ -52,7 +52,7 @@ export const RECORD_FRAMING =
   "A verified history of completed, on-time orders that a bank or NBFC could choose to review — a factual record, not a financial product or a guarantee of anything.";
 
 export const PHASE2_NOTE =
-  "Phase 2 narrative: this record is what LoomOS would bring to bank & insurance partnership conversations — concrete settlement history, not a bullet point.";
+  "Phase 2 narrative: this record is what Nesavu would bring to bank & insurance partnership conversations — concrete settlement history, not a bullet point.";
 
 export const DEMO_DATA_NOTE =
   "Figures come from Settlement Released events in Nila Loom Circle.";
@@ -134,8 +134,8 @@ export function buildVerifiedTransactionRecord(args: {
 
   const incomeHistoryNote =
     monthKeys.length < 12
-      ? `Verified income uses ${monthKeys.length} month${monthKeys.length === 1 ? "" : "s"} of Settlement Released events recorded in LoomOS in the trailing 12-month window (not a full year yet).`
-      : "Verified income covers a full trailing 12 months of Settlement Released events recorded in LoomOS.";
+      ? `Verified income uses ${monthKeys.length} month${monthKeys.length === 1 ? "" : "s"} of Settlement Released events recorded in Nesavu in the trailing 12-month window (not a full year yet).`
+      : "Verified income covers a full trailing 12 months of Settlement Released events recorded in Nesavu.";
 
   return {
     weaverId: args.weaverId,

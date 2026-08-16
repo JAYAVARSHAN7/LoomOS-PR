@@ -64,7 +64,7 @@ export default function AdminRequirementsPage() {
     <div className="mx-auto max-w-2xl px-4 py-8">
       <h1 className="text-2xl font-semibold">Buyer requirements</h1>
       <p className="mt-2 text-sm text-slate-600">
-        These are real rows in LoomOS&apos;s own database (JSON file for the
+        These are real rows in Nesavu&apos;s own database (JSON file for the
         hackathon). Changing quantity or adding an open requirement moves the
         Buyer Signal (weight 0.5) on Home. Stage 9 will give buyers a portal;
         this screen is the honest bootstrap.

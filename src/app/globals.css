@@ -2,7 +2,7 @@
 @import "leaflet/dist/leaflet.css";
 
 /*
-  LoomOS design tokens
+  Nesavu design tokens
   Option A (default): indigo vat & turmeric — data-palette="indigo-vat"
   Option B: lac red & forest — data-palette="lac-forest"
   Switch by setting data-palette on <html>.
@@ -10,23 +10,24 @@
 
 :root,
 [data-palette="indigo-vat"] {
-  --loom-bg: #f3efe6;
-  --loom-surface: #fffdf8;
-  --loom-ink: #1a1f24;
-  --loom-muted: #5c6570;
+  /* Cool mist canvas — iconic tile UI, not cream essay pages */
+  --loom-bg: #e8eef4;
+  --loom-surface: #ffffff;
+  --loom-ink: #142033;
+  --loom-muted: #5a6578;
   --loom-primary: #1e3a5f;
-  --loom-primary-soft: #d9e3f0;
-  --loom-accent: #c4920a;
-  --loom-accent-soft: #f5e6b8;
-  --loom-success: #2f6b4f;
-  --loom-success-soft: #d8ebe0;
-  --loom-warning: #9a5b12;
-  --loom-warning-soft: #f3e0c4;
-  --loom-danger: #8f2f2f;
-  --loom-danger-soft: #f3d6d6;
-  --loom-border: #d9d2c4;
-  --loom-tab-inactive: #5c6570;
-  --loom-shadow: 0 1px 0 rgba(26, 31, 36, 0.06);
+  --loom-primary-soft: #d4e0ef;
+  --loom-accent: #d97706;
+  --loom-accent-soft: #fde8c8;
+  --loom-success: #15803d;
+  --loom-success-soft: #d8f0e0;
+  --loom-warning: #c2410c;
+  --loom-warning-soft: #fde4d8;
+  --loom-danger: #b91c1c;
+  --loom-danger-soft: #fce0e0;
+  --loom-border: #c5d0dc;
+  --loom-tab-inactive: #6b7585;
+  --loom-shadow: 0 4px 14px rgba(20, 32, 51, 0.08);
 }
 
 [data-palette="lac-forest"] {
@@ -85,12 +86,48 @@ body {
 
 body {
   margin: 0;
-  background: var(--loom-bg);
+  background:
+    radial-gradient(120% 80% at 10% -10%, #d4e8f5 0%, transparent 55%),
+    radial-gradient(90% 60% at 100% 0%, #fde8c8 0%, transparent 45%),
+    var(--loom-bg);
   color: var(--loom-ink);
   font-family: var(--font-loom-sans), system-ui, sans-serif;
   font-size: 1.125rem; /* 18px weaver-facing default */
   line-height: 1.45;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Iconic weaver shell — short labels, big touch targets */
+.iconic-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+@keyframes iconic-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.iconic-pop {
+  animation: iconic-pop 0.35s ease-out both;
+}
+
+.iconic-pop-delay-1 {
+  animation-delay: 0.06s;
+}
+.iconic-pop-delay-2 {
+  animation-delay: 0.12s;
+}
+.iconic-pop-delay-3 {
+  animation-delay: 0.18s;
 }
 
 /* Minimum readable body text for weaver UI */

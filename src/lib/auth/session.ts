@@ -2,11 +2,11 @@ import { createHash, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
 import { prisma } from "@/lib/auth/db";
 
-export const SESSION_COOKIE = "loomos_session";
+export const SESSION_COOKIE = "nesavu_session";
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 function sessionPepper(): string {
-  return process.env.SESSION_SECRET ?? "loomos-dev-session-secret";
+  return process.env.SESSION_SECRET ?? "nesavu-dev-session-secret";
 }
 
 export function hashSessionToken(token: string): string {

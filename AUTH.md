@@ -1,4 +1,4 @@
-# LoomOS Auth — PostgreSQL + phone login (no OTP)
+# Nesavu Auth — PostgreSQL + phone login (no OTP)
 
 ## Pitch mode
 

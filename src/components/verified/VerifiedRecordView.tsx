@@ -23,7 +23,7 @@ export function VerifiedRecordView({ record, shareable }: Props) {
     <main className="mx-auto min-h-full max-w-lg bg-[#f3efe6] px-4 py-8 text-[#1a1f24] print:max-w-none print:bg-white print:px-8">
       <header className="border-b border-[#d9d2c4] pb-4">
         <p className="text-sm font-semibold uppercase tracking-wide text-[#5c6570]">
-          LoomOS
+          Nesavu
         </p>
         <h1 className="mt-1 font-[family-name:var(--font-loom-display)] text-2xl font-semibold tracking-tight">
           Verified Transaction Record
@@ -74,7 +74,7 @@ export function VerifiedRecordView({ record, shareable }: Props) {
       <section className="mt-8">
         <h2 className="text-base font-semibold">Settlement line items</h2>
         <p className="mt-1 text-sm text-[#5c6570]">
-          Every amount below is a Settlement Released order from LoomOS payment
+          Every amount below is a Settlement Released order from Nesavu payment
           data.
         </p>
         {record.settlements.length === 0 ? (
@@ -120,7 +120,7 @@ export function VerifiedRecordView({ record, shareable }: Props) {
       ) : null}
 
       <footer className="mt-10 border-t border-[#d9d2c4] pt-4 text-xs text-[#5c6570]">
-        LoomOS Verified Transaction Record — factual settlement history only.
+        Nesavu Verified Transaction Record — factual settlement history only.
         Not a financial product.
       </footer>
     </main>

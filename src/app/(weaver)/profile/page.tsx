@@ -136,7 +136,7 @@ export default function ProfilePage() {
         title={user?.weaver?.name?.split("(")[0]?.trim() ?? user?.name ?? "…"}
         body={
           demo?.blurb ??
-          "Your LoomOS profile — personal score, verified settlement history, and past stats for this login only."
+          "Your Nesavu profile — personal score, verified settlement history, and past stats for this login only."
         }
       />
 

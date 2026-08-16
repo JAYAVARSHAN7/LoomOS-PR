@@ -1,5 +1,5 @@
 /**
- * Starter data models for LoomOS weaver-facing flows.
+ * Starter data models for Nesavu weaver-facing flows.
  */
 
 import type {

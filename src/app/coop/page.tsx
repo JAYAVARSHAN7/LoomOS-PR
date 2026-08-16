@@ -3,7 +3,7 @@ import { DemoModeBanner } from "@/components/demo/DemoModeBanner";
 import { ClusterDashboard } from "@/components/coop/ClusterDashboard";
 
 export const metadata = {
-  title: "Cooperative dashboard · LoomOS",
+  title: "Cooperative dashboard · Nesavu",
   description:
     "Kanchipuram cluster — order distribution, capacity, demand scores.",
 };

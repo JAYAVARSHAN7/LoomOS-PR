@@ -38,7 +38,7 @@ import { DEMAND_CATEGORIES } from "@/lib/demand/types";
 import { defaultStockFor, type WeaverStock } from "@/lib/demand/stock";
 
 /** Bundled seed (read-only on Vercel under /var/task). */
-const BUNDLED_STORE_PATH = path.join(process.cwd(), "data", "loomos-store.json");
+const BUNDLED_STORE_PATH = path.join(process.cwd(), "data", "nesavu-store.json");
 
 /**
  * Vercel/Lambda filesystem is read-only except /tmp.
@@ -53,9 +53,9 @@ function isServerlessRuntime(): boolean {
 }
 
 const DATA_DIR = isServerlessRuntime()
-  ? path.join("/tmp", "loomos-data")
+  ? path.join("/tmp", "nesavu-data")
   : path.join(process.cwd(), "data");
-const STORE_PATH = path.join(DATA_DIR, "loomos-store.json");
+const STORE_PATH = path.join(DATA_DIR, "nesavu-store.json");
 
 /** Warm-instance cache — survives writes when disk fails; lost on cold start. */
 let memoryStore: LoomStore | null = null;
@@ -639,7 +639,7 @@ async function persistStore(store: LoomStore): Promise<void> {
         : "";
     if (code !== "EROFS" && code !== "EACCES") throw err;
     console.warn(
-      "[loomos-store] disk write failed; using in-memory store for this instance",
+      "[nesavu-store] disk write failed; using in-memory store for this instance",
       code,
     );
   }
@@ -1144,7 +1144,7 @@ export async function listVerifiedWeaverDirectory(): Promise<
       verified,
       completedSettlements: completed,
       verificationRule:
-        "Verified = at least one Settlement Released order in LoomOS payment data (Stage 4). Not a decorative badge.",
+        "Verified = at least one Settlement Released order in Nesavu payment data (Stage 4). Not a decorative badge.",
       demoMode: true as const,
       demoDisclaimer: DEMO_CLUSTER.disclaimer,
     };

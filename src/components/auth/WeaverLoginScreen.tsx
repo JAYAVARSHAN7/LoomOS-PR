@@ -234,7 +234,7 @@ export function WeaverLoginScreen({
               Handloom livelihoods
             </p>
             <h1 className="mt-1 font-[family-name:var(--font-loom-display)] text-4xl font-semibold tracking-tight">
-              LoomOS
+              Nesavu
             </h1>
             <p className="mt-2 text-sm text-white/85">
               Demand · Orders · Plan · Income
