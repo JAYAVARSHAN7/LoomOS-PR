@@ -15,11 +15,14 @@ import {
   Wallet,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
-import { DEMO_WEAVER_LOGINS } from "@/lib/demo/logins";
 import type { PaymentOrder } from "@/lib/payments/types";
 import { weaverStateLabel } from "@/lib/payments/states";
 import { formatDisplayDate } from "@/lib/production-defaults";
 import { PitchHero } from "@/components/pitch/PitchExplain";
+import {
+  ArtistConnectStrip,
+  StatBubble,
+} from "@/components/weaver/iconic";
 import { cachedJson } from "@/lib/client-cache";
 import type { ProfileMatchPayload } from "@/lib/profile/match";
 import { localizedCategoryLabel } from "@/lib/i18n/extras";
@@ -105,10 +108,6 @@ export default function ProfilePage() {
     })();
   }, []);
 
-  const demo = DEMO_WEAVER_LOGINS.find(
-    (d) => d.weaverId === user?.weaverId || d.phone === user?.phone,
-  );
-
   const settled = orders.filter((o) => o.state === "settlement_released");
   const earned = settled.reduce((s, o) => s + o.amount, 0);
   const open = orders.filter(
@@ -134,11 +133,31 @@ export default function ProfilePage() {
       <PitchHero
         eyebrow="Your profile"
         title={user?.weaver?.name?.split("(")[0]?.trim() ?? user?.name ?? "…"}
-        body={
-          demo?.blurb ??
-          "Your Nesavu profile — personal score, verified settlement history, and past stats for this login only."
-        }
+        icon={UserRound}
       />
+
+      <div className="flex gap-2">
+        <StatBubble
+          value={match?.match.score ?? "—"}
+          label="Score"
+          tone="navy"
+          icon={BadgeCheck}
+        />
+        <StatBubble
+          value={`₹${earned.toLocaleString("en-IN")}`}
+          label="Settled"
+          tone="leaf"
+          icon={IndianRupee}
+        />
+        <StatBubble
+          value={open.length}
+          label="Open"
+          tone="sun"
+          icon={ClipboardList}
+        />
+      </div>
+
+      <ArtistConnectStrip highlightId={user?.weaverId} />
 
       {user?.weaver ? (
         <section className="rounded-2xl border border-loom-border bg-loom-surface p-4">

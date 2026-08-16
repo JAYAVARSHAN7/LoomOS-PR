@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useState } from "react";
 import Link from "next/link";
 import {
   Banknote,
+  CalendarClock,
   CheckCircle2,
   ChevronDown,
   Clock,
@@ -11,6 +12,7 @@ import {
   Package,
   Shield,
   Truck,
+  Wallet,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -30,10 +32,8 @@ import {
   localizedCategoryLabel,
   localizedOrderState,
 } from "@/lib/i18n/extras";
-import {
-  PitchHero,
-  PitchOneLiner,
-} from "@/components/pitch/PitchExplain";
+import { PitchHero } from "@/components/pitch/PitchExplain";
+import { StatBubble } from "@/components/weaver/iconic";
 import { IncomeStabilityWallet } from "@/components/weaver/IncomeStabilityWallet";
 import { cachedJson, invalidateCached } from "@/lib/client-cache";
 
@@ -116,10 +116,31 @@ export function MoneyComingYourWay() {
       <PitchHero
         eyebrow={t("pitch.moneyEyebrow")}
         title={t("money.title")}
-        body={t("pitch.moneyBody")}
+        icon={Wallet}
       />
 
-      <PitchOneLiner>{t("pitch.moneyOneLiner")}</PitchOneLiner>
+      <div className="flex gap-2">
+        <StatBubble
+          value={
+            heldAdvance > 0
+              ? `₹${heldAdvance.toLocaleString("en-IN")}`
+              : "—"
+          }
+          label="Held"
+          tone="leaf"
+          icon={Banknote}
+        />
+        <StatBubble
+          value={
+            nextPay?.expectedSettlementAt
+              ? formatDisplayDate(nextPay.expectedSettlementAt)
+              : "—"
+          }
+          label="Next"
+          tone="sun"
+          icon={CalendarClock}
+        />
+      </div>
 
       <IncomeStabilityWallet />
 
@@ -128,31 +149,6 @@ export function MoneyComingYourWay() {
           {error}
         </p>
       ) : null}
-
-      <section className="rounded-2xl border border-loom-border bg-loom-surface p-4">
-        <h2 className="mb-3 text-base font-semibold text-loom-ink">
-          {t("money.walletSnapshot")}
-        </h2>
-        <div className="flex items-start gap-3">
-          <Banknote className="mt-0.5 size-7 shrink-0 text-loom-primary" aria-hidden />
-          <div>
-            <p className="text-base text-loom-ink">
-              {heldAdvance > 0
-                ? t("money.advanceHeld", {
-                    amount: heldAdvance.toLocaleString("en-IN"),
-                  })
-                : t("money.noAdvance")}
-            </p>
-            <p className="mt-2 text-base text-loom-muted">
-              {nextPay?.expectedSettlementAt
-                ? t("money.nextProjected", {
-                    date: formatDisplayDate(nextPay.expectedSettlementAt),
-                  })
-                : t("money.noSettlement")}
-            </p>
-          </div>
-        </div>
-      </section>
 
       <section className="rounded-2xl border border-loom-border bg-loom-surface p-4">
         <h2 className="mb-3 text-base font-semibold text-loom-ink">

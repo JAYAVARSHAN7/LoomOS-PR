@@ -4,6 +4,13 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  CalendarClock,
+  CalendarDays,
+  ListChecks,
+  Shirt,
+  SlidersHorizontal,
+} from "lucide-react";
+import {
   DEFAULT_PRODUCTION,
   formatDisplayDate,
   toDateOnly,
@@ -23,7 +30,6 @@ import { useI18n } from "@/lib/i18n/context";
 import { localizedCategoryLabel } from "@/lib/i18n/extras";
 import {
   PitchHero,
-  PitchOneLiner,
   PitchStepBlock,
   PitchSteps,
 } from "@/components/pitch/PitchExplain";
@@ -244,19 +250,17 @@ export function ReverseProductionPlanner({
       <PitchHero
         eyebrow={t("pitch.planEyebrow")}
         title={t("plan.title")}
-        body={t("pitch.planBody")}
+        icon={CalendarClock}
       />
-
-      <PitchOneLiner>{t("pitch.planOneLiner")}</PitchOneLiner>
 
       <PitchSteps
         active={activeStep}
         onSelect={goToStep}
         steps={[
-          { n: 1, label: t("pitch.stepWhat") },
-          { n: 2, label: t("pitch.stepWhen") },
-          { n: 3, label: t("pitch.stepDates") },
-          { n: 4, label: t("pitch.stepTune") },
+          { n: 1, label: t("pitch.stepWhat"), icon: Shirt },
+          { n: 2, label: t("pitch.stepWhen"), icon: CalendarDays },
+          { n: 3, label: t("pitch.stepDates"), icon: ListChecks },
+          { n: 4, label: t("pitch.stepTune"), icon: SlidersHorizontal },
         ]}
       />
 

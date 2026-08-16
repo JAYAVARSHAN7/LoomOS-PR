@@ -108,6 +108,7 @@ export function IconTile({
   tone = "navy",
   soft = true,
   active,
+  className: extraClass,
 }: {
   label: string;
   icon: LucideIcon;
@@ -117,6 +118,7 @@ export function IconTile({
   tone?: IconicTone;
   soft?: boolean;
   active?: boolean;
+  className?: string;
 }) {
   const className = [
     "relative flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl p-2 text-center transition active:scale-[0.97]",
@@ -124,6 +126,7 @@ export function IconTile({
       ? `bg-white ${TONE_INK[tone]}`
       : `${TONE_SOFT[tone]} ${TONE_INK[tone]}`,
     active ? "ring-2 ring-white ring-offset-2 ring-offset-transparent" : "",
+    extraClass,
   ].join(" ");
 
   const inner = (

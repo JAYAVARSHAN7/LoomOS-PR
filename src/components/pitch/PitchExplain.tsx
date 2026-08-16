@@ -3,22 +3,32 @@
  * Body text is optional so screens stay visual-first for kids.
  */
 
+import type { LucideIcon } from "lucide-react";
+
 export function PitchHero({
   eyebrow,
   title,
   body,
+  icon: Icon,
 }: {
   eyebrow: string;
   title: string;
   body?: string;
+  icon?: LucideIcon;
 }) {
   return (
     <header className="flex items-center gap-3 px-0.5 py-1">
       <span
-        className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-loom-primary text-sm font-bold text-white"
+        className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-loom-primary text-white"
         aria-hidden
       >
-        {eyebrow.slice(0, 1).toUpperCase()}
+        {Icon ? (
+          <Icon className="size-6" strokeWidth={2.4} />
+        ) : (
+          <span className="text-sm font-bold">
+            {eyebrow.slice(0, 1).toUpperCase()}
+          </span>
+        )}
       </span>
       <div className="min-w-0">
         <h1 className="font-[family-name:var(--font-loom-display)] text-2xl font-semibold leading-tight tracking-tight text-loom-ink">
@@ -37,7 +47,7 @@ export function PitchSteps({
   active,
   onSelect,
 }: {
-  steps: { n: number; label: string }[];
+  steps: { n: number; label: string; icon?: LucideIcon }[];
   active?: number;
   onSelect?: (n: number) => void;
 }) {
@@ -50,14 +60,19 @@ export function PitchSteps({
             ? "border-loom-primary bg-loom-primary text-white"
             : "border-loom-border bg-white text-loom-ink"
         } ${onSelect ? "cursor-pointer hover:border-loom-primary" : ""}`;
+        const StepIcon = s.icon;
         const inner = (
           <>
             <span
-              className={`flex h-8 w-8 items-center justify-center rounded-xl text-sm font-bold ${
+              className={`flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold ${
                 on ? "bg-white/20" : "bg-loom-primary-soft text-loom-primary"
               }`}
             >
-              {s.n}
+              {StepIcon ? (
+                <StepIcon className="size-5" strokeWidth={2.3} aria-hidden />
+              ) : (
+                s.n
+              )}
             </span>
             <span className="line-clamp-1 max-w-[4.5rem] text-center">
               {s.label}

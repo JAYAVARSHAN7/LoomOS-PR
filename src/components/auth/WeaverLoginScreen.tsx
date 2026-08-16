@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, CalendarClock, ClipboardList, TrendingUp, Wallet } from "lucide-react";
 import { DEMAND_CATEGORIES } from "@/lib/demand/types";
 import {
   LANGUAGE_OPTIONS,
@@ -236,9 +236,20 @@ export function WeaverLoginScreen({
             <h1 className="mt-1 font-[family-name:var(--font-loom-display)] text-4xl font-semibold tracking-tight">
               Nesavu
             </h1>
-            <p className="mt-2 text-sm text-white/85">
-              Demand · Orders · Plan · Income
-            </p>
+            <div className="mt-3 flex gap-2" aria-label="Demand, Orders, Plan, Income">
+              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
+                <TrendingUp className="size-5" aria-hidden />
+              </span>
+              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
+                <ClipboardList className="size-5" aria-hidden />
+              </span>
+              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
+                <CalendarClock className="size-5" aria-hidden />
+              </span>
+              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
+                <Wallet className="size-5" aria-hidden />
+              </span>
+            </div>
           </div>
 
           <div className="relative">

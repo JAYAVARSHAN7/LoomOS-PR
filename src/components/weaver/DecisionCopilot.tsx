@@ -1,8 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw, Volume2 } from "lucide-react";
+import { RefreshCw, Sparkles, Volume2 } from "lucide-react";
 import { LoomAssistantMic } from "@/components/icons/LoomAssistantMic";
+import {
+  ArtistConnectStrip,
+  HomeIconRail,
+  IconicHero,
+} from "@/components/weaver/iconic";
 import type { Recommendation } from "@/lib/types";
 import { speakRecommendation } from "@/lib/tts";
 import { isSpeechSynthesisAvailable } from "@/lib/voice/speech";
@@ -127,12 +132,10 @@ export function DecisionCopilot() {
 
   return (
     <div className="flex flex-1 flex-col px-4 pb-6 pt-3">
-      <div className="flex min-h-[calc(100dvh-8.5rem)] flex-col">
-        <div className="mb-3 rounded-2xl border border-loom-border bg-loom-surface px-4 py-4 text-center shadow-[var(--loom-shadow)]">
-          <p className="font-[family-name:var(--font-loom-display)] text-weaver-lg font-semibold leading-snug text-loom-ink">
-            {t("home.question")}
-          </p>
-        </div>
+      <div className="flex min-h-[calc(100dvh-8.5rem)] flex-col gap-3">
+        <IconicHero title={t("home.question")} icon={Sparkles} tone="sun" />
+        <HomeIconRail />
+        <ArtistConnectStrip />
 
         {error ? (
           <p className="rounded-xl border border-loom-danger bg-loom-danger-soft px-3 py-3 text-base text-loom-danger">
@@ -195,18 +198,20 @@ export function DecisionCopilot() {
               <button
                 type="button"
                 onClick={() => void onHearAgain()}
-                className="flex h-12 items-center justify-center gap-2 rounded-xl border border-loom-border bg-loom-bg text-base font-semibold text-loom-primary"
+                className="flex h-[4.5rem] flex-col items-center justify-center gap-1 rounded-2xl bg-[#1e3a5f] text-white"
+                aria-label={t("home.hearAgain")}
               >
-                <Volume2 className="size-5" aria-hidden />
-                {t("home.hearAgain")}
+                <Volume2 className="size-7" strokeWidth={2.3} aria-hidden />
+                <span className="iconic-label">{t("home.hearAgain")}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onAskByVoice()}
-                className="flex h-12 items-center justify-center gap-2 rounded-xl border border-loom-border bg-loom-bg text-base font-semibold text-loom-primary"
+                className="flex h-[4.5rem] flex-col items-center justify-center gap-1 rounded-2xl bg-[#0f766e] text-white"
+                aria-label={t("home.askByVoice")}
               >
-                <LoomAssistantMic className="size-5" strokeWidth={2.2} />
-                {t("home.askByVoice")}
+                <LoomAssistantMic className="size-7" strokeWidth={2.2} />
+                <span className="iconic-label">{t("home.askByVoice")}</span>
               </button>
             </div>
             {voiceStatus ? (
@@ -214,9 +219,6 @@ export function DecisionCopilot() {
                 {voiceStatus}
               </p>
             ) : null}
-            <p className="mt-2 text-xs leading-snug text-loom-muted">
-              {t("home.voiceNote")}
-            </p>
           </article>
         ) : null}
       </div>

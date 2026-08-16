@@ -2,7 +2,15 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ClipboardList, Store } from "lucide-react";
+import {
+  CalendarClock,
+  ClipboardList,
+  Globe2,
+  Landmark,
+  MapPin,
+  Package,
+  Store,
+} from "lucide-react";
 import type { BuyerRequirement } from "@/lib/demand/types";
 import {
   buyerDisplayName,
@@ -11,12 +19,9 @@ import {
 import { formatDisplayDate } from "@/lib/production-defaults";
 import { useI18n } from "@/lib/i18n/context";
 import { localizedCategoryLabel } from "@/lib/i18n/extras";
-import { DEMO_BUYERS } from "@/lib/demo/cluster";
 import { cachedJson } from "@/lib/client-cache";
-import {
-  PitchHero,
-  PitchOneLiner,
-} from "@/components/pitch/PitchExplain";
+import { PitchHero } from "@/components/pitch/PitchExplain";
+import { IconTile } from "@/components/weaver/iconic";
 import { WeaverOrdersMap } from "@/components/map/WeaverOrdersMapLazy";
 import type {
   DemandHeatScope,
@@ -146,19 +151,32 @@ export default function OrdersPage() {
       <PitchHero
         eyebrow={t("pitch.ordersEyebrow")}
         title={t("orders.title")}
-        body={t("orders.subtitle")}
+        icon={ClipboardList}
       />
 
-      <PitchOneLiner>{t("pitch.ordersOneLiner")}</PitchOneLiner>
-
-      <p className="rounded-xl border border-loom-border bg-loom-surface px-3 py-2 text-sm text-loom-muted">
-        Primary cluster:{" "}
-        <span className="font-semibold text-loom-ink">
-          {PRIMARY_DEMAND.region}
-        </span>
-        {" — "}
-        Local / District / Nation.
-      </p>
+      <div className="grid grid-cols-3 gap-2">
+        <IconTile
+          label="Local"
+          icon={MapPin}
+          tone="teal"
+          active={scope === "district"}
+          onClick={() => setScope("district")}
+        />
+        <IconTile
+          label="State"
+          icon={Landmark}
+          tone="sun"
+          active={scope === "state"}
+          onClick={() => setScope("state")}
+        />
+        <IconTile
+          label="India"
+          icon={Globe2}
+          tone="navy"
+          active={scope === "national"}
+          onClick={() => setScope("national")}
+        />
+      </div>
 
       {ready ? (
         <WeaverOrdersMap
@@ -173,20 +191,11 @@ export default function OrdersPage() {
 
       <Link
         href="/buyer"
-        className="flex items-center gap-3 rounded-2xl border-2 border-loom-primary bg-loom-primary-soft/70 px-4 py-4 text-loom-ink shadow-[var(--loom-shadow)]"
+        className="flex items-center gap-3 rounded-2xl bg-[#7c2d12] px-4 py-3 text-white"
+        aria-label={t("pitch.openBuyerPortal")}
       >
-        <Store className="size-8 shrink-0 text-loom-primary" aria-hidden />
-        <div className="min-w-0">
-          <p className="text-base font-semibold text-loom-primary">
-            {t("pitch.openBuyerPortal")}
-          </p>
-          <p className="text-sm text-loom-muted">
-            {t("pitch.openBuyerPortalHint", {
-              phone1: DEMO_BUYERS[0].phone,
-              phone2: DEMO_BUYERS[1].phone,
-            })}
-          </p>
-        </div>
+        <Store className="size-8 shrink-0" aria-hidden />
+        <span className="text-base font-bold">{t("pitch.openBuyerPortal")}</span>
       </Link>
 
       {ready && rows.length === 0 ? (
@@ -208,45 +217,47 @@ export default function OrdersPage() {
                 key={r.id}
                 className="rounded-2xl border border-loom-border bg-loom-surface p-4"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-loom-primary">
-                  Boutique · {r.district || "—"}, {r.region}
-                </p>
-                <p className="mt-1 text-lg font-semibold text-loom-ink">
-                  {boutiqueName}
-                </p>
-                <p className="mt-0.5 font-mono text-xs text-loom-muted">
-                  {r.buyerId
-                    ? t("orders.boutiqueId", { id: r.buyerId })
-                    : null}
-                  {r.buyerId ? " · " : null}
-                  {t("orders.needId", { id: r.id })}
-                </p>
-                <p className="mt-3 text-base font-semibold text-loom-ink">
-                  {label}
-                </p>
-                <p className="mt-1 text-base text-loom-muted">
-                  {t("orders.piecesNeeded", {
-                    qty: r.quantity,
-                    date: formatDisplayDate(r.neededBy),
-                  })}
-                </p>
-                {r.priceMin != null || r.priceMax != null ? (
-                  <p className="mt-1 text-sm text-loom-muted">
-                    {t("orders.priceRange", {
-                      min: r.priceMin ?? "—",
-                      max: r.priceMax ?? "—",
-                    })}
-                  </p>
-                ) : null}
-                {r.notes ? (
-                  <p className="mt-1 text-xs text-loom-muted">{r.notes}</p>
-                ) : null}
-                <Link
-                  href={planHrefForRequirement(r.id)}
-                  className="mt-3 inline-flex h-11 items-center justify-center rounded-xl bg-loom-primary px-4 text-sm font-semibold text-white"
-                >
-                  {t("orders.planThis")}
-                </Link>
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="text-lg font-semibold text-loom-ink">
+                      {boutiqueName}
+                    </p>
+                    <p className="mt-0.5 flex items-center gap-1 text-sm text-loom-muted">
+                      <MapPin className="size-3.5 shrink-0" aria-hidden />
+                      {r.district || "—"}
+                    </p>
+                  </div>
+                  <span className="rounded-xl bg-loom-primary-soft px-2 py-1 text-xs font-bold text-loom-primary">
+                    {label}
+                  </span>
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2">
+                  <div className="flex flex-col items-center rounded-xl bg-loom-bg py-2">
+                    <Package className="size-5 text-loom-primary" aria-hidden />
+                    <span className="mt-1 text-sm font-bold tabular-nums">
+                      {r.quantity}
+                    </span>
+                  </div>
+                  <div className="flex flex-col items-center rounded-xl bg-loom-bg py-2">
+                    <CalendarClock
+                      className="size-5 text-[#d97706]"
+                      aria-hidden
+                    />
+                    <span className="mt-1 text-center text-[11px] font-bold leading-tight">
+                      {formatDisplayDate(r.neededBy)}
+                    </span>
+                  </div>
+                  <Link
+                    href={planHrefForRequirement(r.id)}
+                    className="flex flex-col items-center justify-center rounded-xl bg-loom-primary py-2 text-white"
+                    aria-label={t("orders.planThis")}
+                  >
+                    <CalendarClock className="size-5" aria-hidden />
+                    <span className="mt-1 text-[11px] font-bold">
+                      {t("orders.planThis")}
+                    </span>
+                  </Link>
+                </div>
               </li>
             );
           })}

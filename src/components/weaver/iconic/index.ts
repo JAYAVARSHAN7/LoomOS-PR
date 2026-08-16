@@ -9,3 +9,4 @@ export {
   type IconicTone,
 } from "./IconicPrimitives";
 export { ArtistConnectStrip } from "./ArtistConnectStrip";
+export { HomeIconRail } from "./HomeIconRail";
