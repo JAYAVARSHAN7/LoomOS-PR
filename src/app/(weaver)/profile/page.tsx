@@ -18,12 +18,10 @@ import { useI18n } from "@/lib/i18n/context";
 import type { PaymentOrder } from "@/lib/payments/types";
 import { weaverStateLabel } from "@/lib/payments/states";
 import { formatDisplayDate } from "@/lib/production-defaults";
+import { ArtistConnectStrip, StatBubble } from "@/components/weaver/iconic";
+import { DEMO_WEAVER_LOGINS } from "@/lib/demo/logins";
 import { PitchHero } from "@/components/pitch/PitchExplain";
-import {
-  ArtistConnectStrip,
-  StatBubble,
-} from "@/components/weaver/iconic";
-import { cachedJson } from "@/lib/client-cache";
+import { cachedJson, invalidateCached } from "@/lib/client-cache";
 import type { ProfileMatchPayload } from "@/lib/profile/match";
 import { localizedCategoryLabel } from "@/lib/i18n/extras";
 
@@ -62,11 +60,13 @@ type GovListingPayload = {
  * Weaver profile — personal Profile score + cluster tips (session only).
  */
 export default function ProfilePage() {
-  const { lang } = useI18n();
+  const { t, lang } = useI18n();
   const [user, setUser] = useState<MeUser | null>(null);
   const [orders, setOrders] = useState<PaymentOrder[]>([]);
   const [match, setMatch] = useState<ProfileMatchPayload | null>(null);
   const [govListing, setGovListing] = useState<GovListingPayload | null>(null);
+  const [years, setYears] = useState("");
+  const [saveState, setSaveState] = useState<"idle"|"saving"|"saved"|"failed">("idle");
   const [whyOpen, setWhyOpen] = useState(false);
   const whyId = useId();
 
@@ -79,6 +79,7 @@ export default function ProfilePage() {
           cachedJson<ProfileMatchPayload>("/api/profile/match"),
         ]);
         setUser(me.user);
+        setYears(me.user.weaver?.categories.find(tag => tag.startsWith("years:"))?.slice(6) ?? "");
         setOrders(ord.orders.map((r) => r.order));
         setMatch(profileMatch);
 
@@ -108,6 +109,7 @@ export default function ProfilePage() {
     })();
   }, []);
 
+  const demo = DEMO_WEAVER_LOGINS.find(d => d.weaverId === user?.weaverId);
   const settled = orders.filter((o) => o.state === "settlement_released");
   const earned = settled.reduce((s, o) => s + o.amount, 0);
   const open = orders.filter(
@@ -126,14 +128,17 @@ export default function ProfilePage() {
     .reduce((s, o) => s + o.advanceAmount, 0);
 
   const displayCategories =
-    user?.weaver?.categories.filter((c) => !c.startsWith("district:")) ?? [];
+    user?.weaver?.categories.filter((c) => !c.startsWith("district:") && !c.startsWith("years:")) ?? [];
 
   return (
     <div className="flex flex-1 flex-col gap-4 px-4 pb-8 pt-4">
       <PitchHero
-        eyebrow="Your profile"
+        eyebrow={t("nav.profile")}
         title={user?.weaver?.name?.split("(")[0]?.trim() ?? user?.name ?? "…"}
-        icon={UserRound}
+        body={
+          demo?.blurb ??
+          "Your Nesavu profile — personal score, verified settlement history, and past stats for this login only."
+        }
       />
 
       <div className="flex gap-2">
@@ -167,23 +172,23 @@ export default function ProfilePage() {
           </div>
           <dl className="space-y-2 text-sm">
             <div className="flex justify-between gap-3">
-              <dt className="text-loom-muted">Phone</dt>
+              <dt className="text-loom-muted">{t("auth.phone")}</dt>
               <dd className="font-semibold text-loom-ink">{user.phone}</dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-loom-muted">Region</dt>
+              <dt className="text-loom-muted">{t("auth.region")}</dt>
               <dd className="font-semibold text-loom-ink">
                 {user.weaver.region}
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-loom-muted">Language</dt>
+              <dt className="text-loom-muted">{t("auth.language")}</dt>
               <dd className="font-semibold text-loom-ink">
                 {user.weaver.primaryLanguage} · UI {lang}
               </dd>
             </div>
             <div>
-              <dt className="text-loom-muted">What you weave</dt>
+              <dt className="text-loom-muted">{t("auth.categories")}</dt>
               <dd className="mt-1 flex flex-wrap gap-1.5">
                 {displayCategories.map((c) => (
                   <span
@@ -196,6 +201,20 @@ export default function ProfilePage() {
               </dd>
             </div>
           </dl>
+          <form className="mt-4 border-t border-loom-border pt-4" onSubmit={async event => {
+            event.preventDefault();
+            setSaveState("saving");
+            try {
+              const response = await fetch("/api/profile/experience", {method:"PATCH", headers:{"Content-Type":"application/json"}, body:JSON.stringify({years})});
+              if (!response.ok) throw new Error();
+              invalidateCached("/api/auth/me");
+              setSaveState("saved");
+            } catch { setSaveState("failed"); }
+          }}>
+            <label className="grid gap-2 text-base">{t("simple.years")}<input type="number" min="0" max="99" inputMode="numeric" value={years} disabled={saveState === "saving"} onChange={event => {setYears(event.target.value); setSaveState("idle");}} className="min-h-12 w-24 rounded-xl border border-loom-border px-3"/></label>
+            <button disabled={saveState === "saving"} className="loom-text-action">{t("simple.save")}</button>
+            <p role="status">{saveState === "saved" ? t("simple.saved") : saveState === "failed" ? t("simple.failed") : ""}</p>
+          </form>
         </section>
       ) : null}
 

@@ -1,4 +1,5 @@
 import { neonConfig } from "@neondatabase/serverless";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient } from "@/generated/prisma/client";
 import ws from "ws";
@@ -32,10 +33,9 @@ function requireDatabaseUrl(): string {
 
 function createPrismaClient(): PrismaClient {
   const connectionString = requireDatabaseUrl();
-  if (process.env.NODE_ENV !== "production") {
-    console.info("[Nesavu] Prisma Neon connected");
-  }
-  const adapter = new PrismaNeon({ connectionString });
+  const adapter = ["localhost", "127.0.0.1", "[::1]"].includes(new URL(connectionString).hostname)
+    ? new PrismaPg({ connectionString })
+    : new PrismaNeon({ connectionString });
   return new PrismaClient({ adapter });
 }
 

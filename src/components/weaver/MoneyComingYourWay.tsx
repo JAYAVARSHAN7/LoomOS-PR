@@ -25,15 +25,14 @@ import type {
   PaymentOrder,
   TrustScoreBreakdown,
 } from "@/lib/payments/types";
-import { formatDisplayDate } from "@/lib/production-defaults";
 import { VerifiedRecordCard } from "@/components/weaver/VerifiedRecordCard";
 import { useI18n } from "@/lib/i18n/context";
 import {
   localizedCategoryLabel,
   localizedOrderState,
 } from "@/lib/i18n/extras";
-import { PitchHero } from "@/components/pitch/PitchExplain";
-import { StatBubble } from "@/components/weaver/iconic";
+import { ListenButton } from "./ListenButton";
+import { bcp47For } from "@/lib/voice/languages";
 import { IncomeStabilityWallet } from "@/components/weaver/IncomeStabilityWallet";
 import { cachedJson, invalidateCached } from "@/lib/client-cache";
 
@@ -76,6 +75,7 @@ function statusTone(state: OrderState): string {
 export function MoneyComingYourWay() {
   const { t, lang } = useI18n();
   const [rows, setRows] = useState<EnrichedOrder[]>([]);
+  const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [proofOpen, setProofOpen] = useState(false);
 
@@ -84,8 +84,9 @@ export function MoneyComingYourWay() {
     try {
       const data = await cachedJson<{ orders: EnrichedOrder[] }>("/api/orders");
       setRows(data.orders);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : t("money.loadingError"));
+      setLoaded(true);
+    } catch {
+      setError(t("simple.failed"));
     }
   }, [t]);
 
@@ -97,59 +98,32 @@ export function MoneyComingYourWay() {
     (r) =>
       r.order.state !== "settlement_released" && r.order.state !== "resolved",
   );
-  const nextPay = active.find((r) => r.order.expectedSettlementAt)?.order;
-
-  const heldAdvance = active
-    .filter((r) =>
-      [
-        "advance_paid_escrow_held",
-        "production_in_progress",
-        "dispatched",
-        "dispute_opened",
-        "under_review",
-      ].includes(r.order.state),
-    )
-    .reduce((s, r) => s + r.order.advanceAmount, 0);
+  const received = rows.filter(({order}) => order.state === "settlement_released" || order.settledAt || order.stateHistory?.some(event => event.state === "settlement_released"));
+  const pending = active.filter(row => !received.includes(row));
+  const total = (items: EnrichedOrder[]) => items.reduce((sum, row) => sum + row.order.amount, 0);
+  const amount = (value: number) => new Intl.NumberFormat(bcp47For(lang), {style:"currency", currency:"INR", maximumFractionDigits:0}).format(value);
+  const next = pending.filter(row => row.order.expectedSettlementAt && Number.isFinite(Date.parse(row.order.expectedSettlementAt)))
+    .sort((a,b) => Date.parse(a.order.expectedSettlementAt!) - Date.parse(b.order.expectedSettlementAt!))[0] ?? pending[0];
+  const date = next?.order.expectedSettlementAt ? new Date(next.order.expectedSettlementAt) : null;
+  const nextLine = next ? [t("simple.estimate"), amount(next.order.amount), next.order.buyerName ?? next.buyer?.name ?? t("money.buyerFallback"),
+    date && Number.isFinite(date.getTime()) ? date.toLocaleDateString(bcp47For(lang), {day:"numeric",month:"long",year:"numeric"}) : t("simple.unknown")].join(" · ") : "";
+  const summary = [t("simple.sampleMoney"), t("simple.received"), amount(total(received)), t("simple.due"), amount(total(pending)), nextLine].join(". ");
 
   return (
-    <div className="flex flex-1 flex-col gap-4 px-4 pb-8 pt-4">
-      <PitchHero
-        eyebrow={t("pitch.moneyEyebrow")}
-        title={t("money.title")}
-        icon={Wallet}
-      />
-
-      <div className="flex gap-2">
-        <StatBubble
-          value={
-            heldAdvance > 0
-              ? `₹${heldAdvance.toLocaleString("en-IN")}`
-              : "—"
-          }
-          label="Held"
-          tone="leaf"
-          icon={Banknote}
-        />
-        <StatBubble
-          value={
-            nextPay?.expectedSettlementAt
-              ? formatDisplayDate(nextPay.expectedSettlementAt)
-              : "—"
-          }
-          label="Next"
-          tone="sun"
-          icon={CalendarClock}
-        />
-      </div>
-
-      <IncomeStabilityWallet />
-
-      {error ? (
-        <p className="rounded-xl bg-loom-danger-soft px-3 py-2 text-loom-danger">
-          {error}
-        </p>
-      ) : null}
-
+    <div className="loom-page flex flex-col gap-4">
+      <h1 className="loom-heading">{t("nav.money")}</h1>
+      <section className="loom-card">
+        <div className="loom-kicker"><Banknote aria-hidden />{t("simple.sampleMoney")}</div>
+        {error ? <div role="status">{error} <button className="loom-text-action" onClick={load}>{t("simple.retry")}</button></div> :
+          !loaded ? <p role="status">{t("simple.loading")}</p> : <>
+            <dl className="loom-totals">
+              <div><dt>{t("simple.received")}</dt><dd>{amount(total(received))}</dd></div>
+              <div><dt>{t("simple.due")}</dt><dd>{amount(total(pending))}</dd></div>
+            </dl>
+            {nextLine && <p>{nextLine}</p>}
+            <ListenButton text={summary} />
+          </>}
+      </section>
       <section className="rounded-2xl border border-loom-border bg-loom-surface p-4">
         <h2 className="mb-3 text-base font-semibold text-loom-ink">
           {t("money.yourOrders")}
@@ -162,11 +136,12 @@ export function MoneyComingYourWay() {
               <OrderMoneyCard key={row.order.id} row={row} onChanged={load} />
             ))}
         </ul>
-        {rows.length === 0 ? (
+        {loaded && !error && rows.length === 0 ? (
           <p className="text-sm text-loom-muted">{t("pitch.noOrders")}</p>
         ) : null}
       </section>
 
+      <IncomeStabilityWallet />
       <div className="rounded-2xl border border-dashed border-loom-border bg-loom-bg/80 p-3">
         <button
           type="button"
@@ -221,7 +196,7 @@ function OrderMoneyCard({
   const stateLabel = localizedOrderState(lang, row.order.state);
 
   async function advance() {
-    if (!next) return;
+    if (!next || !window.confirm([t("simple.check"), category, stateLabel + " → " + localizedOrderState(lang,next)].join("\n"))) return;
     await fetch(`/api/orders/${row.order.id}/transition`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -232,10 +207,10 @@ function OrderMoneyCard({
   }
 
   return (
-    <li className="rounded-2xl border border-loom-border bg-loom-bg p-4">
+    <li id={"order-" + row.order.id} className="loom-order scroll-mt-20 rounded-2xl border border-loom-border bg-loom-bg p-4">
       <div className="flex items-start gap-3">
         <div
-          className={`flex size-12 shrink-0 items-center justify-center rounded-xl ${statusTone(row.order.state)}`}
+          className={`hidden size-12 shrink-0 items-center sm:flex justify-center rounded-xl ${statusTone(row.order.state)}`}
           aria-hidden
         >
           <Icon className="size-6" />
@@ -250,7 +225,7 @@ function OrderMoneyCard({
           </p>
           <p className="mt-2">
             <span
-              className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold ${statusTone(row.order.state)}`}
+              className={`inline-flex max-w-full items-center gap-1 rounded-lg px-2 py-1 text-sm font-semibold ${statusTone(row.order.state)}`}
             >
               <Icon className="size-4" aria-hidden />
               {stateLabel}

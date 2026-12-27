@@ -10,6 +10,7 @@ import dotenv from "dotenv";
 import path from "node:path";
 import ws from "ws";
 import { neonConfig } from "@neondatabase/serverless";
+import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaClient, UserRole } from "../src/generated/prisma/client";
 
@@ -26,7 +27,9 @@ if (!connectionString || connectionString.startsWith("file:")) {
 }
 
 console.log("Seeding PostgreSQL…");
-const adapter = new PrismaNeon({ connectionString });
+const adapter = ["localhost", "127.0.0.1", "[::1]"].includes(new URL(connectionString).hostname)
+    ? new PrismaPg({ connectionString })
+    : new PrismaNeon({ connectionString });
 const prisma = new PrismaClient({ adapter });
 
 async function main() {

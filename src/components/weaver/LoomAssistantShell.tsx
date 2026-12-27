@@ -11,7 +11,7 @@ export const LOOM_ASSISTANT_OPEN_EVENT = "loom:open-assistant";
 /** Start voice ask inside the open assistant sheet. */
 export const LOOM_ASSISTANT_VOICE_EVENT = "loom:assistant-voice";
 
-const INTRO_KEY = "nesavu-assistant-intro-v4";
+
 
 export function openLoomAssistant() {
   window.dispatchEvent(new CustomEvent(LOOM_ASSISTANT_OPEN_EVENT));
@@ -22,7 +22,7 @@ export function triggerAssistantVoice() {
 }
 
 const ANIM_MS = 300;
-const INTRO_OPEN_MS = 2600;
+
 const HINT_MS = 6000;
 
 /**
@@ -34,7 +34,6 @@ export function LoomAssistantShell() {
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
   const [showHint, setShowHint] = useState(false);
-  const [introPlaying, setIntroPlaying] = useState(false);
   const closeTimer = useRef<number | null>(null);
   const openRef = useRef(false);
   const timers = useRef<number[]>([]);
@@ -75,54 +74,11 @@ export function LoomAssistantShell() {
   useEffect(() => {
     const onOpen = () => {
       clearTimers();
-      setIntroPlaying(false);
       expand();
     };
     window.addEventListener(LOOM_ASSISTANT_OPEN_EVENT, onOpen);
     return () => window.removeEventListener(LOOM_ASSISTANT_OPEN_EVENT, onOpen);
   }, [expand, clearTimers]);
-
-  /**
-   * Sign-in intro (once per session):
-   * 1) open large assistant card
-   * 2) auto-collapse into a single Ask icon
-   * 3) show “Ask — Loom assistant is here”
-   */
-  useEffect(() => {
-    let cancelled = false;
-    try {
-      sessionStorage.removeItem("nesavu-assistant-session-opened");
-      sessionStorage.removeItem("nesavu-assistant-auto-open-v2");
-      sessionStorage.removeItem("nesavu-assistant-intro-v3");
-      if (sessionStorage.getItem(INTRO_KEY) === "1") return;
-    } catch {
-      /* private mode */
-    }
-
-    const start = window.setTimeout(() => {
-      if (cancelled) return;
-      try {
-        sessionStorage.setItem(INTRO_KEY, "1");
-      } catch {
-        /* ignore */
-      }
-      setIntroPlaying(true);
-      expand();
-
-      const closeId = window.setTimeout(() => {
-        if (cancelled) return;
-        setIntroPlaying(false);
-        collapse({ showHereHint: true });
-      }, INTRO_OPEN_MS);
-      timers.current.push(closeId);
-    }, 450);
-    timers.current.push(start);
-
-    return () => {
-      cancelled = true;
-      clearTimers();
-    };
-  }, [expand, collapse, clearTimers]);
 
   useEffect(() => {
     return () => {
@@ -135,8 +91,7 @@ export function LoomAssistantShell() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setIntroPlaying(false);
-        clearTimers();
+          clearTimers();
         collapse({ showHereHint: true });
       }
     };
@@ -146,14 +101,12 @@ export function LoomAssistantShell() {
 
   function handleOpenClick() {
     clearTimers();
-    setIntroPlaying(false);
     setShowHint(false);
     expand();
   }
 
   function handleUserClose() {
     clearTimers();
-    setIntroPlaying(false);
     collapse({ showHereHint: true });
   }
 
@@ -227,10 +180,10 @@ export function LoomAssistantShell() {
               aria-expanded={false}
               aria-label={t("chat.title")}
               className={`relative flex size-14 items-center justify-center rounded-full border-[3px] border-loom-surface bg-loom-primary text-white shadow-[0_8px_24px_rgba(30,58,95,0.45)] transition sm:size-16 ${
-                showHint || introPlaying ? "ring-4 ring-loom-accent/80" : ""
+                showHint ? "ring-4 ring-loom-accent/80" : ""
               }`}
             >
-              {showHint || introPlaying ? (
+              {showHint ? (
                 <span
                   className="absolute inset-0 animate-ping rounded-full bg-loom-accent/35"
                   aria-hidden

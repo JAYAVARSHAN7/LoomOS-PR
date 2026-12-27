@@ -1,6 +1,33 @@
 import type { LanguageCode } from "@/lib/voice/languages";
 
 export type MessageKey =
+  | "simple.caution"
+  | "simple.weave"
+  | "simple.by"
+  | "simple.years"
+  | "simple.save"
+  | "simple.saved"
+
+  | "simple.today"
+  | "simple.listen"
+  | "simple.confirmed"
+  | "simple.market"
+  | "simple.empty"
+  | "simple.view"
+  | "simple.retry"
+  | "simple.failed"
+  | "simple.received"
+  | "simple.due"
+  | "simple.estimate"
+  | "simple.sample"
+  | "simple.buyer"
+  | "simple.town"
+  | "simple.coop"
+  | "simple.sampleMoney"
+  | "simple.unknown"
+  | "simple.check"
+  | "simple.loading"
+
   | "nav.home"
   | "nav.plan"
   | "nav.money"
@@ -168,6 +195,32 @@ export type MessageKey =
 type Catalog = Record<MessageKey, string>;
 
 const en: Catalog = {
+  "simple.caution": "Check with a buyer before buying yarn.",
+  "simple.weave": "Continue weaving this order.",
+  "simple.by": "Needed by",
+  "simple.years": "Years weaving (optional)",
+  "simple.save": "Save",
+  "simple.saved": "Saved",
+  "simple.today": "Today",
+  "simple.listen": "Listen",
+  "simple.confirmed": "Confirmed order",
+  "simple.market": "Market suggestion",
+  "simple.empty": "No active orders",
+  "simple.view": "View orders",
+  "simple.retry": "Try again",
+  "simple.failed": "Couldn’t load this information.",
+  "simple.received": "Received",
+  "simple.due": "Still due",
+  "simple.estimate": "Expected payment",
+  "simple.sample": "Try a sample account",
+  "simple.buyer": "Buyer sign-in",
+  "simple.town": "Weaving town",
+  "simple.coop": "Cooperative",
+  "simple.sampleMoney": "Sample payments",
+  "simple.unknown": "Date unknown",
+  "simple.check": "Change order status?",
+  "simple.loading": "Loading…",
+
   "nav.home": "Home",
   "nav.plan": "Plan",
   "nav.money": "Money",
@@ -364,6 +417,32 @@ const en: Catalog = {
 
 const hi: Catalog = {
   ...en,
+  "simple.caution": "धागा खरीदने से पहले खरीदार से पूछें।",
+  "simple.weave": "इस ऑर्डर की बुनाई जारी रखें।",
+  "simple.by": "समय सीमा",
+  "simple.years": "बुनाई के वर्ष (वैकल्पिक)",
+  "simple.save": "सहेजें",
+  "simple.saved": "सहेजा गया",
+  "simple.today": "आज",
+  "simple.listen": "सुनें",
+  "simple.confirmed": "पक्का ऑर्डर",
+  "simple.market": "बाज़ार का सुझाव",
+  "simple.empty": "कोई चालू ऑर्डर नहीं",
+  "simple.view": "ऑर्डर देखें",
+  "simple.retry": "फिर कोशिश करें",
+  "simple.failed": "जानकारी लोड नहीं हुई।",
+  "simple.received": "मिल चुका",
+  "simple.due": "बाकी रकम",
+  "simple.estimate": "अनुमानित भुगतान",
+  "simple.sample": "नमूना खाता खोलें",
+  "simple.buyer": "खरीदार लॉगिन",
+  "simple.town": "बुनाई का शहर",
+  "simple.coop": "सहकारी संस्था",
+  "simple.sampleMoney": "नमूना भुगतान",
+  "simple.unknown": "तारीख तय नहीं",
+  "simple.check": "ऑर्डर की स्थिति बदलें?",
+  "simple.loading": "लोड हो रहा है…",
+
   "nav.home": "होम",
   "nav.plan": "योजना",
   "nav.money": "पैसे",
@@ -549,6 +628,32 @@ const hi: Catalog = {
 
 const ta: Catalog = {
   ...en,
+  "simple.caution": "நூல் வாங்கும் முன் வாங்குபவரிடம் கேளுங்கள்.",
+  "simple.weave": "இந்த ஆர்டருக்கான நெசவைத் தொடருங்கள்.",
+  "simple.by": "முடிக்க வேண்டிய தேதி",
+  "simple.years": "நெசவு அனுபவம் (ஆண்டுகள், விருப்பம்)",
+  "simple.save": "சேமிக்க",
+  "simple.saved": "சேமிக்கப்பட்டது",
+  "simple.today": "இன்று",
+  "simple.listen": "கேளுங்கள்",
+  "simple.confirmed": "உறுதியான ஆர்டர்",
+  "simple.market": "சந்தை ஆலோசனை",
+  "simple.empty": "தற்போது ஆர்டர் இல்லை",
+  "simple.view": "ஆர்டர்களைப் பார்க்க",
+  "simple.retry": "மீண்டும் முயலுங்கள்",
+  "simple.failed": "விவரங்களைப் பெற முடியவில்லை.",
+  "simple.received": "பெற்ற தொகை",
+  "simple.due": "வர வேண்டிய தொகை",
+  "simple.estimate": "எதிர்பார்க்கும் தொகை",
+  "simple.sample": "மாதிரி கணக்கை முயலுங்கள்",
+  "simple.buyer": "வாங்குபவர் உள்நுழைவு",
+  "simple.town": "நெசவு ஊர்",
+  "simple.coop": "கூட்டுறவு சங்கம்",
+  "simple.sampleMoney": "மாதிரிக் கட்டணங்கள்",
+  "simple.unknown": "தேதி தெரியவில்லை",
+  "simple.check": "ஆர்டர் நிலையை மாற்றவா?",
+  "simple.loading": "ஏற்றுகிறது…",
+
   "nav.home": "முகப்பு",
   "nav.plan": "திட்டம்",
   "nav.money": "பணம்",
@@ -731,6 +836,32 @@ const ta: Catalog = {
 
 const te: Catalog = {
   ...en,
+  "simple.caution": "నూలు కొనే ముందు కొనుగోలుదారుని అడగండి.",
+  "simple.weave": "ఈ ఆర్డర్ నేయడం కొనసాగించండి.",
+  "simple.by": "గడువు",
+  "simple.years": "నేత అనుభవం (ఐచ్ఛికం)",
+  "simple.save": "సేవ్",
+  "simple.saved": "సేవ్ అయింది",
+  "simple.today": "నేడు",
+  "simple.listen": "వినండి",
+  "simple.confirmed": "ఖరారైన ఆర్డర్",
+  "simple.market": "మార్కెట్ సూచన",
+  "simple.empty": "ప్రస్తుత ఆర్డర్లు లేవు",
+  "simple.view": "ఆర్డర్లు చూడండి",
+  "simple.retry": "మళ్లీ ప్రయత్నించండి",
+  "simple.failed": "వివరాలు రాలేదు.",
+  "simple.received": "అందింది",
+  "simple.due": "రావాల్సిన మొత్తం",
+  "simple.estimate": "ఆశించిన చెల్లింపు",
+  "simple.sample": "నమూనా ఖాతా",
+  "simple.buyer": "కొనుగోలుదారు లాగిన్",
+  "simple.town": "నేత పట్టణం",
+  "simple.coop": "సహకార సంఘం",
+  "simple.sampleMoney": "నమూనా చెల్లింపులు",
+  "simple.unknown": "తేదీ తెలియదు",
+  "simple.check": "ఆర్డర్ స్థితిని మార్చాలా?",
+  "simple.loading": "లోడ్ అవుతోంది…",
+
   "nav.home": "హోమ్",
   "nav.plan": "ప్లాన్",
   "nav.money": "డబ్బు",
@@ -912,6 +1043,32 @@ const te: Catalog = {
 
 const kn: Catalog = {
   ...en,
+  "simple.caution": "ನೂಲು ಖರೀದಿಸುವ ಮೊದಲು ಖರೀದಿದಾರರನ್ನು ಕೇಳಿ.",
+  "simple.weave": "ಈ ಆರ್ಡರ್ ನೇಯುವುದನ್ನು ಮುಂದುವರಿಸಿ.",
+  "simple.by": "ಗಡುವು",
+  "simple.years": "ನೇಯ್ಗೆ ಅನುಭವ (ಐಚ್ಛಿಕ)",
+  "simple.save": "ಉಳಿಸಿ",
+  "simple.saved": "ಉಳಿಸಲಾಗಿದೆ",
+  "simple.today": "ಇಂದು",
+  "simple.listen": "ಕೇಳಿ",
+  "simple.confirmed": "ದೃಢಪಟ್ಟ ಆರ್ಡರ್",
+  "simple.market": "ಮಾರುಕಟ್ಟೆ ಸಲಹೆ",
+  "simple.empty": "ಸಕ್ರಿಯ ಆರ್ಡರ್ ಇಲ್ಲ",
+  "simple.view": "ಆರ್ಡರ್ ನೋಡಿ",
+  "simple.retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+  "simple.failed": "ಮಾಹಿತಿ ಲಭ್ಯವಿಲ್ಲ.",
+  "simple.received": "ಸ್ವೀಕರಿಸಿದ್ದು",
+  "simple.due": "ಬಾಕಿ ಮೊತ್ತ",
+  "simple.estimate": "ನಿರೀಕ್ಷಿತ ಪಾವತಿ",
+  "simple.sample": "ಮಾದರಿ ಖಾತೆ",
+  "simple.buyer": "ಖರೀದಿದಾರರ ಲಾಗಿನ್",
+  "simple.town": "ನೇಕಾರರ ಊರು",
+  "simple.coop": "ಸಹಕಾರ ಸಂಘ",
+  "simple.sampleMoney": "ಮಾದರಿ ಪಾವತಿಗಳು",
+  "simple.unknown": "ದಿನಾಂಕ ತಿಳಿದಿಲ್ಲ",
+  "simple.check": "ಆರ್ಡರ್ ಸ್ಥಿತಿ ಬದಲಿಸುವುದೇ?",
+  "simple.loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+
   "nav.home": "ಮುಖಪುಟ",
   "nav.plan": "ಯೋಜನೆ",
   "nav.money": "ಹಣ",
@@ -1093,6 +1250,32 @@ const kn: Catalog = {
 
 const bn: Catalog = {
   ...en,
+  "simple.caution": "সুতো কেনার আগে ক্রেতাকে জিজ্ঞাসা করুন।",
+  "simple.weave": "এই অর্ডারের বুনন চালিয়ে যান।",
+  "simple.by": "সময়সীমা",
+  "simple.years": "তাঁতের অভিজ্ঞতা (ঐচ্ছিক)",
+  "simple.save": "সংরক্ষণ",
+  "simple.saved": "সংরক্ষিত",
+  "simple.today": "আজ",
+  "simple.listen": "শুনুন",
+  "simple.confirmed": "নিশ্চিত অর্ডার",
+  "simple.market": "বাজারের পরামর্শ",
+  "simple.empty": "চলতি অর্ডার নেই",
+  "simple.view": "অর্ডার দেখুন",
+  "simple.retry": "আবার চেষ্টা করুন",
+  "simple.failed": "তথ্য লোড হয়নি।",
+  "simple.received": "পেয়েছেন",
+  "simple.due": "বাকি টাকা",
+  "simple.estimate": "প্রত্যাশিত পেমেন্ট",
+  "simple.sample": "নমুনা অ্যাকাউন্ট",
+  "simple.buyer": "ক্রেতার লগইন",
+  "simple.town": "তাঁতের এলাকা",
+  "simple.coop": "সমবায়",
+  "simple.sampleMoney": "নমুনা পেমেন্ট",
+  "simple.unknown": "তারিখ জানা নেই",
+  "simple.check": "অর্ডারের অবস্থা বদলাবেন?",
+  "simple.loading": "লোড হচ্ছে…",
+
   "nav.home": "হোম",
   "nav.plan": "পরিকল্পনা",
   "nav.money": "টাকা",
@@ -1279,6 +1462,32 @@ const bn: Catalog = {
 
 const as: Catalog = {
   ...en,
+  "simple.caution": "সূতা কিনাৰ আগতে ক্ৰেতাক সোধক।",
+  "simple.weave": "এই অৰ্ডাৰৰ বোৱা কাম চলাই যাওক।",
+  "simple.by": "সময়সীমা",
+  "simple.years": "বোৱাৰ অভিজ্ঞতা (ঐচ্ছিক)",
+  "simple.save": "সংৰক্ষণ",
+  "simple.saved": "সংৰক্ষিত",
+  "simple.today": "আজি",
+  "simple.listen": "শুনক",
+  "simple.confirmed": "নিশ্চিত অৰ্ডাৰ",
+  "simple.market": "বজাৰৰ পৰামৰ্শ",
+  "simple.empty": "চলি থকা অৰ্ডাৰ নাই",
+  "simple.view": "অৰ্ডাৰ চাওক",
+  "simple.retry": "আকৌ চেষ্টা কৰক",
+  "simple.failed": "তথ্য লোড নহ’ল।",
+  "simple.received": "পোৱা হৈছে",
+  "simple.due": "বাকী ধন",
+  "simple.estimate": "আশা কৰা পৰিশোধ",
+  "simple.sample": "নমুনা একাউণ্ট",
+  "simple.buyer": "ক্ৰেতাৰ লগইন",
+  "simple.town": "তাঁতৰ অঞ্চল",
+  "simple.coop": "সমবায়",
+  "simple.sampleMoney": "নমুনা পৰিশোধ",
+  "simple.unknown": "তাৰিখ অজ্ঞাত",
+  "simple.check": "অৰ্ডাৰৰ অৱস্থা সলনি কৰিবনে?",
+  "simple.loading": "লোড হৈ আছে…",
+
   "nav.home": "হোম",
   "nav.plan": "পৰিকল্পনা",
   "nav.money": "টকা",

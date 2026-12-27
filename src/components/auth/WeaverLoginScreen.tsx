@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { ChevronDown, CalendarClock, ClipboardList, TrendingUp, Wallet } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronDown, Volume2 } from "lucide-react";
 import { DEMAND_CATEGORIES } from "@/lib/demand/types";
 import {
   LANGUAGE_OPTIONS,
@@ -10,7 +10,7 @@ import {
 import { useI18n } from "@/lib/i18n/context";
 import { DEMO_WEAVER_LOGINS } from "@/lib/demo/logins";
 import { DEMO_BUYERS } from "@/lib/demo/cluster";
-import { markTourPending } from "@/components/onboarding/AppTour";
+import { localizedCategoryLabel } from "@/lib/i18n/extras";
 import { invalidateCached } from "@/lib/client-cache";
 import {
   INDIA_STATES,
@@ -65,11 +65,19 @@ export function WeaverLoginScreen({
   const [district, setDistrict] = useState(
     () => clustersForState("Tamil Nadu")[0] ?? "Kanchipuram",
   );
-  const [yearsWeaving, setYearsWeaving] = useState("");
+  const sampleAudio = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => () => sampleAudio.current?.pause(), []);
+  function chooseLanguage(code: LanguageCode) {
+    setLang(code);
+    setError(null);
+    sampleAudio.current?.pause();
+    const audio = new Audio("/voice/" + code + ".wav");
+    sampleAudio.current = audio;
+    void audio.play().catch(() => setError(t("voice.speakFailed")));
+  }
   const [businessType, setBusinessType] = useState(BUYER_BUSINESS_TYPES[0]);
   const [email, setEmail] = useState("");
-  const [primaryLanguage, setPrimaryLanguage] =
-    useState<LanguageCode>(lang);
+
   const [categories, setCategories] = useState<string[]>([
     DEMAND_CATEGORIES[0]?.label ?? "Cotton saree",
   ]);
@@ -78,8 +86,6 @@ export function WeaverLoginScreen({
   const [langOpen, setLangOpen] = useState(false);
   const busy = busyPhone !== null;
 
-  const currentLang =
-    LANGUAGE_OPTIONS.find((o) => o.code === lang) ?? LANGUAGE_OPTIONS[0];
   const categorySet = useMemo(() => new Set(categories), [categories]);
   const coopPreview = useMemo(
     () => coopForLocation(region, district),
@@ -140,10 +146,10 @@ export function WeaverLoginScreen({
         body.name = name;
         body.region = region;
         if (nextRole === "WEAVER") {
-          body.primaryLanguage = primaryLanguage;
+          body.primaryLanguage = lang;
           body.categories = categories;
           body.district = district;
-          body.yearsWeaving = yearsWeaving;
+
         } else {
           body.businessType = businessType;
           body.email = email;
@@ -164,20 +170,12 @@ export function WeaverLoginScreen({
         );
         return;
       }
-      if (data.tour) markTourPending();
-      if (nextMode === "register" && nextRole === "WEAVER") {
-        setLang(primaryLanguage);
-      }
       invalidateCached();
       const signedRole = (data.user?.role as Role | undefined) ?? nextRole;
       setBusyPhone(null);
       onSuccess?.({ role: signedRole });
-    } catch (e) {
-      setError(
-        e instanceof Error && e.name === "AbortError"
-          ? "Sign-in timed out (database waking up). Wait a moment and tap again."
-          : "Could not reach the server. Try again.",
-      );
+    } catch {
+      setError(t("simple.failed") + " " + t("simple.retry"));
     } finally {
       clearTimeout(timer);
       setBusyPhone(null);
@@ -191,16 +189,16 @@ export function WeaverLoginScreen({
         setError(
           role === "BUYER"
             ? "Enter your business name to register."
-            : "Enter your name to register.",
+            : t("auth.yourName"),
         );
         return;
       }
       if (!region.trim()) {
-        setError("Select your state.");
+        setError(t("auth.region"));
         return;
       }
       if (!district.trim()) {
-        setError("Select your district / weaving town.");
+        setError(t("simple.town"));
         return;
       }
       if (role === "WEAVER" && categories.length === 0) {
@@ -210,7 +208,7 @@ export function WeaverLoginScreen({
     }
     const digits = phone.replace(/\D/g, "");
     if (digits.length !== nationalMaxLen) {
-      setError(`Enter ${nationalMaxLen}-digit mobile number`);
+      setError(t("auth.phone") + " · " + nationalMaxLen);
       return;
     }
     await loginWithPhone(digits, mode, role, dialCode);
@@ -226,85 +224,22 @@ export function WeaverLoginScreen({
   }
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-[#ebe6e0]">
-      <div className="relative bg-[#3c2415] px-5 pb-16 pt-5 text-white">
-        <div className="mb-8 flex items-start justify-between gap-3">
-          <div>
-            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-white/75">
-              Handloom livelihoods
-            </p>
-            <h1 className="mt-1 font-[family-name:var(--font-loom-display)] text-4xl font-semibold tracking-tight">
-              Nesavu
-            </h1>
-            <div className="mt-3 flex gap-2" aria-label="Demand, Orders, Plan, Income">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
-                <TrendingUp className="size-5" aria-hidden />
-              </span>
-              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
-                <ClipboardList className="size-5" aria-hidden />
-              </span>
-              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
-                <CalendarClock className="size-5" aria-hidden />
-              </span>
-              <span className="flex size-10 items-center justify-center rounded-xl bg-white/15">
-                <Wallet className="size-5" aria-hidden />
-              </span>
-            </div>
-          </div>
-
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => setLangOpen((v) => !v)}
-              aria-haspopup="listbox"
-              aria-expanded={langOpen}
-              className="flex h-10 items-center gap-1.5 rounded-lg border border-white/30 bg-white px-3 text-sm font-semibold text-[#3c2415] shadow-sm"
-            >
-              {currentLang.name}
-              <ChevronDown className="size-4 opacity-70" aria-hidden />
-            </button>
-            {langOpen ? (
-              <ul
-                role="listbox"
-                className="absolute right-0 z-50 mt-1 max-h-64 w-44 overflow-auto rounded-xl border border-[#d9d2c4] bg-white py-1 text-[#1a1f24] shadow-lg"
-              >
-                {LANGUAGE_OPTIONS.map((opt) => (
-                  <li
-                    key={opt.code}
-                    role="option"
-                    aria-selected={opt.code === lang}
-                  >
-                    <button
-                      type="button"
-                      className={`flex w-full px-3 py-2.5 text-left text-sm ${
-                        opt.code === lang
-                          ? "bg-[#3c2415]/10 font-semibold"
-                          : "hover:bg-[#f3efe6]"
-                      }`}
-                      onClick={() => {
-                        setLang(opt.code);
-                        setLangOpen(false);
-                      }}
-                    >
-                      <span className="mr-2">{opt.label}</span>
-                      {opt.name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
-          </div>
+    <div className="loom-entry">
+      <header className="loom-entry-head">
+        <div className="loom-selvedge" aria-hidden />
+        <div className="loom-brand"><span aria-hidden className="loom-mark">▧</span> Nesavu</div>
+        <h1>{role === "BUYER" ? t("simple.buyer") : t("auth.weaverTitle")}</h1>
+        <p>{t(mode === "login" ? "auth.loginSubtitle" : "auth.registerSubtitle")}</p>
+        <div className="loom-languages">
+          <button type="button" lang="ta" aria-label="தமிழ்" onClick={() => chooseLanguage("ta")}><Volume2 size={20} aria-hidden />தமிழ்</button>
+          <button type="button" aria-expanded={langOpen} aria-label={t("auth.language")} onClick={() => setLangOpen(!langOpen)}>{t("auth.language")}<ChevronDown size={16}/></button>
         </div>
-        {checking ? (
-          <p className="text-xs text-white/70">{t("auth.checkingSignIn")}</p>
-        ) : (
-          <p className="text-xs text-white/70">
-            Choose Weaver or Buyer, then Continue — or tap a sample account below.
-          </p>
-        )}
-      </div>
-
-      <div className="relative z-10 -mt-10 flex flex-1 flex-col gap-4 px-4 pb-10">
+        {langOpen && <div className="loom-language-list">
+          {LANGUAGE_OPTIONS.map(opt => <button key={opt.code} lang={opt.code} type="button" onClick={() => {chooseLanguage(opt.code); setLangOpen(false);}}><Volume2 size={16} aria-hidden />{opt.label}</button>)}
+        </div>}
+        {checking && <span role="status">{t("auth.checkingSignIn")}</span>}
+      </header>
+      <div className="loom-entry-form">
         {loadError ? (
           <p className="rounded-xl border border-amber-400 bg-amber-50 px-3 py-2 text-xs text-amber-950">
             {loadError}
@@ -312,39 +247,10 @@ export function WeaverLoginScreen({
         ) : null}
 
         <div className="rounded-2xl bg-white p-4 shadow-[0_12px_40px_rgba(60,36,21,0.18)]">
-          <div
-            className="grid grid-cols-2 gap-1 rounded-xl bg-[#f3efe6] p-1"
-            role="tablist"
-            aria-label="Account type"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={role === "WEAVER"}
-              onClick={() => switchRole("WEAVER")}
-              className={`rounded-lg px-2 py-3 text-center text-sm font-semibold leading-snug ${
-                role === "WEAVER"
-                  ? "bg-[#3c2415] text-white shadow-sm"
-                  : "text-[#3c2415]/80"
-              }`}
-            >
-              Weaver login
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={role === "BUYER"}
-              onClick={() => switchRole("BUYER")}
-              className={`rounded-lg px-2 py-3 text-center text-sm font-semibold leading-snug ${
-                role === "BUYER"
-                  ? "bg-[#3c2415] text-white shadow-sm"
-                  : "text-[#3c2415]/80"
-              }`}
-            >
-              Buyer login
-            </button>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-2xl font-semibold">{t(mode === "login" ? "auth.login" : "auth.register")}</h2>
+            <button type="button" className="loom-text-action text-sm" onClick={() => switchRole(role === "WEAVER" ? "BUYER" : "WEAVER")}>{t(role === "WEAVER" ? "simple.buyer" : "auth.weaverTitle")}</button>
           </div>
-
           <form onSubmit={onSubmit} className="mt-5 space-y-3">
             {mode === "register" ? (
               <>
@@ -391,7 +297,7 @@ export function WeaverLoginScreen({
                 ) : null}
 
                 <label className="block text-sm font-medium text-[#1a1f24]">
-                  State / UT
+                  {t("auth.region")}
                   <select
                     className="mt-1.5 w-full rounded-xl border border-[#d9d2c4] bg-[#fffdf8] px-3 py-3 text-base"
                     value={region}
@@ -407,7 +313,7 @@ export function WeaverLoginScreen({
                 </label>
 
                 <label className="block text-sm font-medium text-[#1a1f24]">
-                  Cluster
+                  {t("simple.town")}
                   <select
                     className="mt-1.5 w-full rounded-xl border border-[#d9d2c4] bg-[#fffdf8] px-3 py-3 text-base"
                     value={district}
@@ -429,13 +335,13 @@ export function WeaverLoginScreen({
                 {role === "WEAVER" ? (
                   <div className="rounded-xl border border-[#e8e2d8] bg-[#f3efe6]/70 px-3 py-3">
                     <p className="text-xs font-semibold uppercase tracking-wide text-[#5c6570]">
-                      Cooperative society
+                      {t("simple.coop")}
                     </p>
                     <p className="mt-1 text-sm font-semibold text-[#1a1f24]">
                       {coopPreview.cooperativeName}
                     </p>
                     <p className="mt-0.5 text-xs text-[#5c6570]">
-                      Cluster: {district || region}
+                      {t("simple.town")} · {district || region}
                     </p>
                   </div>
                 ) : (
@@ -447,32 +353,6 @@ export function WeaverLoginScreen({
 
                 {role === "WEAVER" ? (
                   <>
-                    <label className="block text-sm font-medium text-[#1a1f24]">
-                      Years weaving (optional)
-                      <input
-                        inputMode="numeric"
-                        className="mt-1.5 w-full rounded-xl border border-[#d9d2c4] bg-[#fffdf8] px-3 py-3 text-base"
-                        value={yearsWeaving}
-                        onChange={(e) => setYearsWeaving(e.target.value)}
-                        placeholder="e.g. 8"
-                      />
-                    </label>
-                    <label className="block text-sm font-medium text-[#1a1f24]">
-                      {t("auth.language")}
-                      <select
-                        className="mt-1.5 w-full rounded-xl border border-[#d9d2c4] bg-[#fffdf8] px-3 py-3 text-base"
-                        value={primaryLanguage}
-                        onChange={(e) =>
-                          setPrimaryLanguage(e.target.value as LanguageCode)
-                        }
-                      >
-                        {LANGUAGE_OPTIONS.map((opt) => (
-                          <option key={opt.code} value={opt.code}>
-                            {opt.label} — {opt.name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
                     <fieldset>
                       <legend className="text-sm font-medium text-[#1a1f24]">
                         {t("auth.categories")}
@@ -492,7 +372,7 @@ export function WeaverLoginScreen({
                                   : "border-[#d9d2c4] text-[#5c6570]"
                               }`}
                             >
-                              {label}
+                              {localizedCategoryLabel(lang,label)}
                             </button>
                           );
                         })}
@@ -504,8 +384,8 @@ export function WeaverLoginScreen({
             ) : null}
 
             <div>
-              <label className="block text-sm font-medium text-[#1a1f24]">
-                Mobile number
+              <label htmlFor="weaver-phone" className="block text-sm font-medium text-[#1a1f24]">
+                {t("auth.phone")}
               </label>
               <div className="mt-1.5 flex gap-2">
                 {role === "BUYER" ? (
@@ -534,6 +414,7 @@ export function WeaverLoginScreen({
                 )}
                 <input
                   inputMode="numeric"
+                  id="weaver-phone"
                   autoComplete="tel-national"
                   className="min-w-0 flex-1 rounded-xl border border-[#d9d2c4] bg-[#fffdf8] px-3 py-3 text-base tracking-wide"
                   value={phone}
@@ -541,7 +422,7 @@ export function WeaverLoginScreen({
                     const digits = e.target.value.replace(/\D/g, "");
                     setPhone(digits.slice(0, nationalMaxLen));
                   }}
-                  placeholder={`Enter ${nationalMaxLen}-digit number`}
+                  placeholder={"•".repeat(nationalMaxLen)}
                   maxLength={nationalMaxLen}
                   required
                 />
@@ -554,15 +435,15 @@ export function WeaverLoginScreen({
               className="flex h-12 w-full items-center justify-center rounded-xl bg-[#3c2415] text-base font-semibold text-white disabled:opacity-60"
             >
               {busy && busyPhone === phone
-                ? "Signing in…"
+                ? t("simple.loading")
                 : mode === "login"
-                  ? "Continue"
-                  : "Create account"}
+                  ? t("auth.login")
+                  : t("auth.register")}
             </button>
 
             {mode === "login" ? (
               <p className="pt-1 text-center text-xs text-[#5c6570]">
-                New here?{" "}
+
                 <button
                   type="button"
                   onClick={() => {
@@ -571,12 +452,12 @@ export function WeaverLoginScreen({
                   }}
                   className="font-semibold text-[#3c2415] underline underline-offset-2"
                 >
-                  Register
+                  {t("auth.register")}
                 </button>
               </p>
             ) : (
               <p className="pt-1 text-center text-xs text-[#5c6570]">
-                Already registered?{" "}
+
                 <button
                   type="button"
                   onClick={() => {
@@ -585,22 +466,15 @@ export function WeaverLoginScreen({
                   }}
                   className="font-semibold text-[#3c2415] underline underline-offset-2"
                 >
-                  Sign in
+                  {t("auth.login")}
                 </button>
               </p>
             )}
           </form>
         </div>
 
-        <div className="rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(60,36,21,0.1)]">
-          <h2 className="text-base font-semibold text-[#1a1f24]">
-            {role === "BUYER" ? "Sample buyers" : "Sample weavers"}
-          </h2>
-          <p className="mt-1 text-xs text-[#5c6570]">
-            {role === "BUYER"
-              ? "Tap a desk to post buying needs for weavers."
-              : "Tap a name to sign in with sample orders and production. Use Register for a new empty account."}
-          </p>
+        <details className="rounded-2xl border border-loom-border bg-white p-4">
+          <summary className="cursor-pointer font-semibold">{t("simple.sample")}</summary>
           <ul className="mt-3 space-y-2">
             {role === "WEAVER"
               ? DEMO_WEAVER_LOGINS.slice(0, 2).map((d) => (
@@ -621,11 +495,9 @@ export function WeaverLoginScreen({
                         <span className="block text-sm font-semibold text-[#1a1f24]">
                           {busyPhone === d.phone
                             ? `Signing in as ${d.givenName}…`
-                            : `Enter as ${d.givenName}`}
+                            : d.givenName}
                         </span>
-                        <span className="mt-0.5 block text-xs text-[#5c6570]">
-                          {d.blurb}
-                        </span>
+
                       </span>
                       <code className="shrink-0 rounded bg-[#f3efe6] px-2 py-1 text-xs font-semibold text-[#3c2415]">
                         +91 {d.phone}
@@ -664,7 +536,7 @@ export function WeaverLoginScreen({
                   </li>
                 ))}
           </ul>
-        </div>
+        </details>
       </div>
     </div>
   );

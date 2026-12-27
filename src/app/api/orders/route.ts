@@ -4,6 +4,7 @@ import { getSessionUser } from "@/lib/auth/current-user";
 import {
   createPaymentOrder,
   listBuyers,
+  readStore,
   listDisputes,
   listPaymentOrders,
   resetWalkOrder,
@@ -32,6 +33,7 @@ export async function GET(request: Request) {
   const buyers = await listBuyers();
   const disputes = await listDisputes();
 
+  const deadlines = new Map((orders.some(order => order.requirementId) ? (await readStore()).buyerRequirements : []).map(req => [req.id, req.neededBy]));
   const enriched = orders.map((order) => {
     const buyer = buyers.find((b) => b.id === order.buyerId) ?? null;
     const trust = computeBuyerTrustScore(order.buyerId, allOrders, disputes);
@@ -39,6 +41,7 @@ export async function GET(request: Request) {
     return {
       order: {
         ...order,
+        neededBy: order.requirementId ? deadlines.get(order.requirementId) : undefined,
         buyerName: order.buyerName ?? buyer?.name,
       },
       buyer: buyer

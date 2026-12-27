@@ -153,3 +153,47 @@ body {
   z-index: 1;
 }
 
+
+/* Warm cotton, indigo ink, and a woven selvedge carry through entry and Today. */
+.loom-entry { margin: auto; width: 100%; background: #f5f2eb; border-radius: 1.5rem; overflow: hidden; }
+.loom-entry-head { position: relative; isolation: isolate; background: #203f38; color: #fff9ea; padding: 2rem 1.4rem; }
+.loom-selvedge { position: absolute; inset: 0 0 auto; height: 10px; background: repeating-linear-gradient(90deg,#c68548 0 3px,#e9ca88 3px 6px,#355b4c 6px 10px,#f1e5bf 10px 12px); }
+.loom-brand,.loom-kicker,.loom-languages,.loom-language-list,.loom-text-action,.loom-listen { display: flex; align-items: center; gap: .6rem; }
+.loom-brand { font: 600 1.75rem var(--font-loom-display),Georgia,serif; }
+.loom-mark { color: #ebbe79; font-size: 1.9rem; }
+.loom-entry-head h1,.loom-heading,.loom-card h2 { font-family: var(--font-loom-display),Georgia,serif; line-height: 1.17; font-weight: 600; }
+.loom-entry-head h1 { margin: 1.7rem 0 .65rem; font-size: clamp(2rem,5vw,3.25rem); }
+.loom-entry-head p { color: #e0e8de; }
+.loom-languages,.loom-language-list { margin-top: 1rem; flex-wrap: wrap; }
+.loom-languages button,.loom-language-list button { display:flex; align-items:center; gap:.5rem; min-height:48px; border:1px solid #94a99d; border-radius:.8rem; padding:.55rem .85rem; }
+.loom-languages button:first-child { background:#f1e3bc; color:#203f38; border-color:transparent; font-weight:700; }
+.loom-entry-form { padding:1rem; display:grid; align-content:center; gap:1rem; }
+.loom-page { width:100%; padding:1.25rem 1rem 5rem; }
+.loom-heading { font-size:clamp(2.1rem,6vw,3.5rem); margin:.45rem 0 1.15rem; }
+.loom-today-grid { display:grid; align-items:start; gap:1rem; }
+.loom-card { min-width:0; overflow-wrap:anywhere; display:grid; gap:1rem; padding:clamp(1.1rem,3vw,2rem); background:var(--loom-surface); border:1px solid var(--loom-border); border-radius:1.3rem; }
+.loom-work { border-top:5px solid #426657; }
+.loom-market { border-top:5px solid #bb894b; }
+.loom-kicker { font-size:1rem; font-weight:700; color:#35584c; }
+.loom-card h2 { font-size:clamp(1.6rem,4vw,2.25rem); }
+.loom-buyer { margin-top:-.5rem; }
+.loom-state { border-inline-start:3px solid #b2bfae; padding-inline-start:.7rem; }
+.loom-listen { width:100%; min-height:3.25rem; padding:.7rem 1rem; justify-content:center; background:#234e40; color:white; border-radius:.8rem; font-weight:700; }
+.loom-text-action { width:fit-content; min-height:44px; color:#345749; font-weight:700; text-decoration:underline; text-underline-offset:.22em; }
+.loom-card summary { cursor:pointer; padding:.75rem 0; font-weight:700; }
+.loom-totals { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap:.8rem; }
+.loom-totals div { background:#eff3ec; padding:1rem; border-radius:.75rem; }
+.loom-totals dd { font-size:clamp(1.35rem,4vw,2rem); font-weight:700; }
+@media (min-width: 720px) {
+  .loom-entry { display:grid; grid-template-columns: .95fr 1.05fr; margin:clamp(2rem,9vh,6rem) auto; border:1px solid var(--loom-border); }
+  .loom-entry-head { padding:3rem 2rem 6rem; }
+  .loom-entry-form { padding:2rem; }
+  .loom-entry-head::after { content:""; position:absolute; bottom:0; inset-inline:0; height:3.5rem; background:repeating-linear-gradient(45deg,transparent 0 5px,#e1c28a66 5px 7px,transparent 7px 12px),repeating-linear-gradient(-45deg,#23463b 0 5px,#c3915466 5px 7px,#23463b 7px 12px); }
+  .loom-today-grid { grid-template-columns:1.1fr 1fr; }
+  .loom-page { padding-inline:2rem; }
+}
+@media (max-width: 719px) { .loom-entry { border-radius:0; margin:0 auto; min-height:100dvh; } }
+
+.loom-order { overflow-wrap:anywhere; }
+.loom-order button { height:auto; min-height:3rem; padding-block:.65rem; }
+.loom-order button span { min-width:0; }

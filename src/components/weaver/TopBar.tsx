@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LogOut, UserRound } from "lucide-react";
 import { LanguageToggle } from "./LanguageToggle";
-import { VoiceNavFab } from "./VoiceNavFab";
 import { useI18n } from "@/lib/i18n/context";
 import { cachedJson, invalidateCached } from "@/lib/client-cache";
 
@@ -42,30 +41,21 @@ export function TopBar() {
   const shortName = name?.split("(")[0]?.trim() ?? null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-loom-border/70 bg-[#142033]/95 text-white backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-lg items-center justify-between gap-2 px-3">
-        <Link
-          href="/"
-          className="flex h-11 items-center rounded-xl px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-        >
-          <span className="font-[family-name:var(--font-loom-display)] text-xl font-semibold tracking-tight">
-            Nesavu
-          </span>
-        </Link>
-
-        <div className="flex items-center gap-1">
-          <VoiceNavFab variant="topbar" />
+    <header className="sticky top-0 z-40 border-b border-loom-border bg-loom-surface/95 backdrop-blur-sm">
+      <div className="mx-auto flex min-h-14 flex-wrap max-w-4xl items-center justify-between gap-x-2 gap-y-1 px-3 py-1">
+        <div className="flex shrink-0 items-center gap-2">
+          <Link
+            href="/"
+            className="flex h-12 items-center rounded-xl px-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-loom-primary"
+          >
+            <span className="font-[family-name:var(--font-loom-display)] text-2xl font-semibold tracking-tight text-loom-primary">
+              Nesavu
+            </span>
+          </Link>
+        </div>
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1">
+          <Link href="/profile" aria-label={t("nav.profile")} title={name ?? t("nav.profile")} className="grid size-11 place-items-center rounded-xl text-loom-primary"><UserRound size={22} /></Link>
           <LanguageToggle />
-          {shortName ? (
-            <Link
-              href="/profile"
-              className="flex size-10 items-center justify-center rounded-xl bg-white/15 text-white"
-              aria-label={shortName}
-              title={shortName}
-            >
-              <UserRound className="size-5" aria-hidden />
-            </Link>
-          ) : null}
           <button
             type="button"
             onClick={() => void logout()}

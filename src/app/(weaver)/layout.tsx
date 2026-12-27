@@ -8,7 +8,7 @@ export default function WeaverLayout({
 }) {
   return (
     <LanguageProvider>
-      <div className="mx-auto flex min-h-full w-full max-w-lg flex-col bg-loom-bg">
+      <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col bg-loom-bg">
         <WeaverAuthGate>{children}</WeaverAuthGate>
       </div>
     </LanguageProvider>
