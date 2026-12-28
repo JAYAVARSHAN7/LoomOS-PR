@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LogOut, UserRound } from "lucide-react";
+import { LogOut, PackageOpen, UserRound } from "lucide-react";
 import { LanguageToggle } from "./LanguageToggle";
 import { useI18n } from "@/lib/i18n/context";
 import { cachedJson, invalidateCached } from "@/lib/client-cache";
@@ -54,6 +54,9 @@ export function TopBar() {
           </Link>
         </div>
         <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-1">
+          <Link href="/products" aria-label="Products" title="Products" className="grid size-11 place-items-center rounded-xl text-white">
+            <PackageOpen size={22} aria-hidden />
+          </Link>
           <Link href="/profile" aria-label={t("nav.profile")} title={name ?? t("nav.profile")} className="grid size-11 place-items-center rounded-xl text-loom-primary"><UserRound size={22} /></Link>
           <LanguageToggle />
           <button

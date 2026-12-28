@@ -59,9 +59,11 @@ function loadDefaults(): ProductionDefaults {
 export function ReverseProductionPlanner({
   initialRequirementId,
   initialFestivalId,
+  initialProductId,
 }: {
   initialRequirementId?: string;
   initialFestivalId?: string;
+  initialProductId?: string;
 }) {
   const { t, lang } = useI18n();
   const router = useRouter();
@@ -153,7 +155,8 @@ export function ReverseProductionPlanner({
     })();
     // initialRequirementId / festivalId from server; apply once when list loads
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialRequirementId, initialFestivalId]);
+    if (initialProductId === "natural-dyed-cotton-stole") setCategoryId("stole-dupatta");
+  }, [initialRequirementId, initialFestivalId, initialProductId]);
 
   // Once place + chips resolve, default to nearest festival if nothing selected
   useEffect(() => {

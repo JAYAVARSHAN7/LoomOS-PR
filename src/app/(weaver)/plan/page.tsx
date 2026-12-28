@@ -7,6 +7,7 @@ export default async function PlanPage({
   searchParams: Promise<{
     requirementId?: string | string[];
     festivalId?: string | string[];
+    product?: string | string[];
   }>;
 }) {
   const sp = await searchParams;
@@ -14,12 +15,15 @@ export default async function PlanPage({
   const requirementId = Array.isArray(raw) ? raw[0] : raw;
   const festRaw = sp.festivalId;
   const festivalId = Array.isArray(festRaw) ? festRaw[0] : festRaw;
+  const productRaw = sp.product;
+  const productId = Array.isArray(productRaw) ? productRaw[0] : productRaw;
 
   return (
     <>
       <ReverseProductionPlanner
         initialRequirementId={requirementId}
         initialFestivalId={festivalId}
+        initialProductId={productId}
       />
       <div className="px-4 pb-8">
         <StockResourcesCard />
